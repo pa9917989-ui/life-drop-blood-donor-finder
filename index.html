@@ -244,25 +244,47 @@ const donors=[
  {name:"Demo Donor 4",blood:"AB+",city:"Mangaluru"}
 ];
 
-function searchDonors(){
- const blood=document.getElementById("blood").value;
- const city=document.getElementById("city").value.trim().toLowerCase();
- const found=donors.filter(d=>
-  (!blood||d.blood===blood)&&
-  (!city||d.city.toLowerCase().includes(city))
- );
- const results=document.getElementById("results");
- if(found.length){
-  results.innerHTML=found.map(d=>`
-   <div class="card">
-    <div class="blood">${d.blood}</div>
-    <h3>${d.name}</h3>
-    <p>📍 ${d.city}</p>
-    <span class="sample">Fictional sample record</span>
-   </div>
-  `).join("");
- }else{
-  results.innerHTML="<p class='notice'>No sample records found. Try another search.</p>";
+async function searchDonors(){
+ const blood = document.getElementById("blood").value;
+ const city = document.getElementById("city").value.trim();
+ const results = document.getElementById("results");
+
+ results.innerHTML = "<p class='notice'>Searching donors...</p>";
+
+ try {
+  let query = db
+   .from("donors")
+   .select("blood_group, city");
+
+  if(blood){
+   query = query.eq("blood_group", blood);
+  }
+
+  if(city){
+   query = query.ilike("city", `%${city}%`);
+  }
+
+  const { data, error } = await query;
+
+  if(error) throw error;
+
+  if(data && data.length > 0){
+   results.innerHTML = data.map(d => `
+    <div class="card">
+     <div class="blood">${d.blood_group}</div>
+     <h3>Verified Donor</h3>
+     <p>📍 ${d.city}</p>
+    </div>
+   `).join("");
+  }else{
+   results.innerHTML =
+    "<p class='notice'>No verified donors found for this search.</p>";
+  }
+
+ } catch(error) {
+  console.error(error);
+  results.innerHTML =
+   "<p class='notice'>Search failed. Please try again.</p>";
  }
 }
 
