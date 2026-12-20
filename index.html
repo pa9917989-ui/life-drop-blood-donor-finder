@@ -230,6 +230,13 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://comoqqyrpfqyeofqtwdx.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_YWFChgUuJj8mR4YPCroEUA_T6NRtmFq";
+
+const { createClient } = supabase;
+
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const donors=[
  {name:"Demo Donor 1",blood:"O+",city:"Bengaluru"},
  {name:"Demo Donor 2",blood:"A+",city:"Mysuru"},
@@ -259,9 +266,39 @@ function searchDonors(){
  }
 }
 
-function registerDonor(event){
+async function registerDonor(event){
  event.preventDefault();
- alert("This is a college project demo. Your details have not been saved or sent.");
+
+ const donor = {
+  full_name: document.getElementById("name").value.trim(),
+  blood_group: document.getElementById("group").value,
+  city: document.getElementById("regcity").value.trim(),
+  mobile: document.getElementById("mobile").value.trim(),
+  consent: document.getElementById("consent").checked
+ };
+
+ const button = event.submitter;
+ button.disabled = true;
+ button.textContent = "Registering...";
+
+ try {
+  const { error } = await db
+   .from("donors")
+   .insert([donor]);
+
+  if(error) throw error;
+
+  alert("Registration successful!");
+
+  document.querySelector("#register form").reset();
+
+ } catch(error) {
+  console.error(error);
+  alert("Registration failed. Please try again.");
+ } finally {
+  button.disabled = false;
+  button.textContent = "Register as Donor";
+ }
 }
 </script>
 </body>
