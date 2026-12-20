@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIFE DROP | Every Drop Saves a Life</title>
+
 <style>
 :root{
   --red:#d7193f;
@@ -75,9 +75,15 @@ input:focus,select:focus{border-color:var(--red)}
   font-size:25px;font-weight:900;padding:10px 14px;border-radius:10px}
 .card h3{margin:14px 0 6px;font-size:16px}
 .card p{color:var(--muted);font-size:13px;margin:5px 0}
-.sample{font-size:11px;color:#9b6672}
-#register{background:#fff7f8}
 .form-note,.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+.consent-row{
+  margin-top:18px;display:flex;gap:10px;align-items:flex-start;
+  font-size:13px;line-height:1.6;font-weight:normal
+}
+.consent-row input{
+  width:auto;margin-top:3px;flex-shrink:0
+}
+#register{background:#fff7f8}
 .about{max-width:800px;margin:auto;text-align:center}
 .about p{color:var(--muted);line-height:1.9}
 .about-icon{font-size:45px;margin-bottom:12px}
@@ -103,6 +109,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -116,6 +123,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 </header>
 
 <main>
+
 <div class="hero" id="home">
   <div>
     <span class="tag">❤️ BE A HERO · DONATE BLOOD</span>
@@ -124,6 +132,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <a class="btn" href="#find">Find a Donor →</a>
     <a class="btn btn-outline" href="#register">Become a Donor</a>
   </div>
+
   <div class="heart-box">
     <div class="heart">❤️</div>
     <h2>Every Drop Counts</h2>
@@ -142,6 +151,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <h2>Find Blood Donors</h2>
     <p>Choose a blood group and city to search verified, opted-in donors.</p>
   </div>
+
   <div class="panel">
     <div class="grid">
       <div>
@@ -154,31 +164,40 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
           <option>AB+</option><option>AB-</option>
         </select>
       </div>
+
       <div>
         <label for="city">Enter City</label>
         <input id="city" placeholder="Example: Bengaluru">
       </div>
     </div>
+
     <button class="btn search-btn" onclick="searchDonors()">🔍 Search Donors</button>
+
     <div class="cards" id="results">
       <p class="notice">Select a blood group or enter a city, then tap Search Donors.</p>
     </div>
   </div>
-  <p class="notice">Important: All displayed donor records are fictional examples for this college project. They are not real donors and must never be used for medical emergencies.</p>
+
+  <p class="notice">
+    Important: LIFE DROP is an educational college project. Donor listings are shown only after verification and separate public-search consent. This website is not an emergency service. For blood requirements, contact an authorized blood bank or hospital.
+  </p>
 </section>
 
 <section id="register">
   <div class="section-head">
     <h2>Become a Blood Donor</h2>
-    <p>Learn how a voluntary donor registration process can work.</p>
+    <p>Register your interest in voluntary blood donation.</p>
   </div>
+
   <div class="panel">
-    <form onsubmit="registerDonor(event)">
+    <form id="donorForm" onsubmit="registerDonor(event)">
+
       <div class="grid">
         <div>
           <label for="name">Full Name</label>
           <input id="name" required placeholder="Enter your name">
         </div>
+
         <div>
           <label for="group">Blood Group</label>
           <select id="group" required>
@@ -189,36 +208,60 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
             <option>AB+</option><option>AB-</option>
           </select>
         </div>
+
         <div>
           <label for="regcity">City</label>
           <input id="regcity" required placeholder="Enter your city">
         </div>
+
         <div>
           <label for="mobile">Mobile Number</label>
-          <input id="mobile" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+          <input id="mobile" required type="tel"
+            inputmode="numeric" pattern="[0-9]{10}"
+            maxlength="10" placeholder="10-digit mobile number">
         </div>
       </div>
-<label style="margin-top:18px;display:flex;gap:10px;align-items:flex-start">
-  <input type="checkbox" id="consent" required style="width:auto;margin-top:3px">
-  <span>I agree to register as a voluntary blood donor. I understand my details will be stored securely and used only for this project.</span>
-</label>
+
+      <label class="consent-row">
+        <input type="checkbox" id="consent" required>
+        <span>
+          I agree to register as a voluntary blood donor. I understand that my registration details will be stored in the LIFE DROP project database.
+        </span>
+      </label>
+
+      <label class="consent-row">
+        <input type="checkbox" id="publicSearchConsent">
+        <span>
+          I separately agree to let my blood group and city appear in public donor searches after verification. My name and mobile number must not be displayed publicly.
+        </span>
+      </label>
+
       <button class="btn" type="submit">Register as Donor</button>
     </form>
-    <p class="form-note">Your registration details are stored in our project database. Your name and mobile number are not shown in public donor searches. Donor listings require separate consent and verification.</p>
+
+    <p class="form-note">
+      Your registration details are stored in the project database. Your name and mobile number are not included in public donor search results. Public listings require your separate consent and verification.
+    </p>
   </div>
 </section>
 
 <section id="about">
   <div class="about">
     <div class="about-icon">🩸</div>
+
     <div class="section-head">
       <h2>About LIFE DROP</h2>
       <p>Every Drop Saves a Life</p>
     </div>
-    <p>LIFE DROP is a college project designed to demonstrate how a blood donor finder website can help people search for donors by blood group and city. The project aims to spread awareness about voluntary blood donation, kindness and community support.</p>
+
+    <p>
+      LIFE DROP is a college project designed to demonstrate how a blood donor finder website can help people search for donors by blood group and city. The project aims to spread awareness about voluntary blood donation, kindness and community support.
+    </p>
+
     <p><strong>Our message:</strong> Donate voluntarily. Help responsibly. Save lives.</p>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -227,6 +270,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
   <p>College Project | 2026</p>
   <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -235,16 +279,12 @@ const SUPABASE_URL = "https://comoqqyrpfqyeofqtwdx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YWFChgUuJj8mR4YPCroEUA_T6NRtmFq";
 
 const { createClient } = supabase;
-
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const donors=[
- {name:"Demo Donor 1",blood:"O+",city:"Bengaluru"},
- {name:"Demo Donor 2",blood:"A+",city:"Mysuru"},
- {name:"Demo Donor 3",blood:"B+",city:"Bengaluru"},
- {name:"Demo Donor 4",blood:"AB+",city:"Mangaluru"}
-];
 
+
+// SEARCH VERIFIED AND PUBLICLY OPTED-IN DONORS
 async function searchDonors(){
+
  const blood = document.getElementById("blood").value;
  const city = document.getElementById("city").value.trim();
  const results = document.getElementById("results");
@@ -252,6 +292,7 @@ async function searchDonors(){
  results.innerHTML = "<p class='notice'>Searching donors...</p>";
 
  try {
+
   let query = db
    .from("donors")
    .select("blood_group, city");
@@ -269,59 +310,89 @@ async function searchDonors(){
   if(error) throw error;
 
   if(data && data.length > 0){
+
    results.innerHTML = data.map(d => `
     <div class="card">
-     <div class="blood">${d.blood_group}</div>
-     <h3>Verified Donor</h3>
-     <p>📍 ${d.city}</p>
+      <div class="blood">${d.blood_group}</div>
+      <h3>Verified Donor</h3>
+      <p>📍 ${d.city}</p>
     </div>
    `).join("");
+
   }else{
+
    results.innerHTML =
     "<p class='notice'>No verified donors found for this search.</p>";
+
   }
 
  } catch(error) {
-  console.error(error);
+
+  console.error("Search error:", error);
+
   results.innerHTML =
    "<p class='notice'>Search failed. Please try again.</p>";
+
  }
 }
 
+
+// REGISTER DONOR
 async function registerDonor(event){
+
  event.preventDefault();
 
  const donor = {
+
   full_name: document.getElementById("name").value.trim(),
+
   blood_group: document.getElementById("group").value,
+
   city: document.getElementById("regcity").value.trim(),
+
   mobile: document.getElementById("mobile").value.trim(),
-  consent: document.getElementById("consent").checked
+
+  consent: document.getElementById("consent").checked,
+
+  public_search_consent:
+   document.getElementById("publicSearchConsent").checked
+
  };
 
  const button = event.submitter;
+
  button.disabled = true;
  button.textContent = "Registering...";
 
  try {
+
   const { error } = await db
    .from("donors")
    .insert([donor]);
 
   if(error) throw error;
 
-  alert("Registration successful!");
+  alert(
+   "Registration successful! Your details have been submitted for verification."
+  );
 
-  document.querySelector("#register form").reset();
+  document.getElementById("donorForm").reset();
 
  } catch(error) {
-  console.error(error);
+
+  console.error("Registration error:", error);
+
   alert("Registration failed. Please try again.");
+
  } finally {
+
   button.disabled = false;
   button.textContent = "Register as Donor";
+
  }
+
 }
 </script>
+
 </body>
 </html>
