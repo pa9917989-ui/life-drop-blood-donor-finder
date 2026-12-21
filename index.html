@@ -378,8 +378,8 @@ data.forEach((d) => {
 
   console.error("Search error:", error);
 
-  results.innerHTML =
-   "<p class='notice'>Search failed. Please try again.</p>";
+  results.textContent =
+   "Search Error: " + (error.message || "Unknown error");
 
  }
 }
