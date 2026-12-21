@@ -40,6 +40,7 @@ nav a:hover{color:var(--red)}
   border:0;padding:14px 22px;border-radius:9px;font-size:14px;
   font-weight:bold;cursor:pointer;margin:8px 8px 0 0}
 .btn:hover{background:var(--dark)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn-outline{background:white;color:var(--red);border:1px solid var(--red)}
 .heart-box{
   background:linear-gradient(145deg,#d7193f,#8f102b);color:white;
@@ -172,7 +173,8 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
       </div>
     </div>
 
-    <button class="btn search-btn" onclick="searchDonors()">🔍 Search Donors</button>
+    <button class="btn search-btn" id="searchButton" type="button" onclick="searchDonors()">🔍 Search Donors</button>
+    <button class="btn btn-outline" type="button" onclick="clearSearch()">Clear Search</button>
 
     <div class="cards" id="results">
       <p class="notice">Select a blood group or enter a city, then tap Search Donors.</p>
@@ -279,7 +281,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <input id="adminPassword" type="password"
       placeholder="Enter password">
 
-    <button class="btn" type="button" onclick="adminLogin()">
+    <button class="btn" id="adminLoginButton" type="button" onclick="adminLogin()">
       Admin Login
     </button>
 
@@ -288,6 +290,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <div id="adminDashboard" hidden>
 
   <h3>Admin Overview</h3>
+  <button class="btn btn-outline" type="button" onclick="loadAdminDashboard()">↻ Refresh Dashboard</button>
 
   <div class="cards">
 
@@ -353,8 +356,11 @@ async function searchDonors(){
  const blood = document.getElementById("blood").value;
  const city = document.getElementById("city").value.trim();
  const results = document.getElementById("results");
+ const searchButton = document.getElementById("searchButton");
 
  results.innerHTML = "<p class='notice'>Searching donors...</p>";
+ searchButton.disabled = true;
+ searchButton.textContent = "Searching...";
 
  try {
 
@@ -380,6 +386,10 @@ async function searchDonors(){
   if(data && data.length > 0){
 
    results.innerHTML = "";
+   const summary = document.createElement("p");
+   summary.className = "notice";
+   summary.textContent = data.length + " verified donor record(s) found.";
+   results.appendChild(summary);
 
 data.forEach((d) => {
   const card = document.createElement("div");
@@ -413,11 +423,21 @@ data.forEach((d) => {
   console.error("Search error:", error);
 
   results.textContent =
-   "Search Error: " + (error.message || "Unknown error");
+   "Unable to search right now. Please check your connection and try again.";
 
+ } finally {
+  searchButton.disabled = false;
+  searchButton.textContent = "🔍 Search Donors";
  }
 }
 
+
+// Clear public donor search
+function clearSearch(){
+ document.getElementById("blood").value = "";
+ document.getElementById("city").value = "";
+ document.getElementById("results").innerHTML = "<p class='notice'>Select a blood group or enter a city, then tap Search Donors.</p>";
+}
 
 // REGISTER DONOR
 async function registerDonor(event){
@@ -490,8 +510,11 @@ async function adminLogin() {
     return;
   }
 
+  const loginButton = document.getElementById("adminLoginButton");
+  loginButton.disabled = true;
   message.textContent = "Checking login...";
 
+  try {
   const { error } = await db.auth.signInWithPassword({
     email: email,
     password: password
@@ -515,6 +538,12 @@ async function adminLogin() {
   dashboard.hidden = false;
 
   await loadAdminDashboard();
+  } catch (error) {
+    console.error("Admin login error:", error);
+    message.textContent = "Login could not be completed. Check your connection and try again.";
+  } finally {
+    loginButton.disabled = false;
+  }
 }
 
 
@@ -564,7 +593,7 @@ async function loadAdminDashboard() {
     item.className = "card";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
 
-    if (donor.consent && donor.public_search_consent) {
+    if (donor.consent) {
       const verifyButton = document.createElement("button");
       verifyButton.className = "btn";
       verifyButton.textContent = "Verify Donor";
@@ -613,7 +642,6 @@ async function verifyDonor(id) {
     .eq("id", id)
     .eq("is_verified", false)
     .eq("is_rejected", false)
-    .eq("public_search_consent", true)
     .eq("consent", true)
     .select("id");
 
