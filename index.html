@@ -262,6 +262,37 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <p><strong>Our message:</strong> Donate voluntarily. Help responsibly. Save lives.</p>
   </div>
 </section>
+<section id="admin">
+  <div class="section-head">
+    <h2>Admin Dashboard</h2>
+    <p>Authorized LIFE DROP administrator only.</p>
+  </div>
+
+  <div class="panel">
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email"
+      placeholder="Enter admin email">
+
+    <br><br>
+
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password"
+      placeholder="Enter password">
+
+    <button class="btn" type="button" onclick="adminLogin()">
+      Admin Login
+    </button>
+
+    <p id="adminMessage" class="notice"></p>
+
+    <div id="pendingDonors" class="cards"></div>
+
+    <button class="btn btn-outline" type="button"
+      onclick="adminLogout()">
+      Admin Logout
+    </button>
+  </div>
+</section>
 
 </main>
 
