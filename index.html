@@ -345,13 +345,27 @@ async function searchDonors(){
 
   if(data && data.length > 0){
 
-   results.innerHTML = data.map(d => `
-    <div class="card">
-      <div class="blood">${d.blood_group}</div>
-      <h3>Verified Donor</h3>
-      <p>📍 ${d.city}</p>
-    </div>
-   `).join("");
+   results.innerHTML = "";
+
+data.forEach((d) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const blood = document.createElement("div");
+  blood.className = "blood";
+  blood.textContent = d.blood_group || "";
+  card.appendChild(blood);
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Verified Donor";
+  card.appendChild(heading);
+
+  const city = document.createElement("p");
+  city.textContent = "📍 " + (d.city || "");
+  card.appendChild(city);
+
+  results.appendChild(card);
+});
 
   }else{
 
@@ -531,6 +545,7 @@ async function verifyDonor(id) {
     .eq("id", id)
     .eq("is_verified", false)
     .eq("public_search_consent", true)
+    .eq("consent", true)
     .select("id");
 
   if (error || !data || data.length === 0) {
