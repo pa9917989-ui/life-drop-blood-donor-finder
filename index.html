@@ -119,6 +119,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     <a href="#find">Find Donors</a>
     <a href="#register">Register</a>
     <a href="#about">About</a>
+    <a href="#admin">Admin</a>
   </nav>
 </header>
 
@@ -295,7 +296,9 @@ async function searchDonors(){
 
   let query = db
    .from("donors")
-   .select("blood_group, city");
+   .select("blood_group, city")
+   .eq("is_verified", true)
+   .eq("public_search_consent", true);
 
   if(blood){
    query = query.eq("blood_group", blood);
@@ -391,6 +394,119 @@ async function registerDonor(event){
 
  }
 
+}
+// LIFE DROP ADMIN SYSTEM
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  message.textContent = "Checking login...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    return;
+  }
+
+  const { data, error: adminError } =
+    await db.rpc("is_life_drop_admin");
+
+  if (adminError || data !== true) {
+    await db.auth.signOut();
+    message.textContent = "You are not an authorized admin.";
+    return;
+  }
+
+  message.textContent = "Admin login successful.";
+  loadPendingDonors();
+}
+
+async function loadPendingDonors() {
+  const area = document.getElementById("pendingDonors");
+
+  area.textContent = "Loading donor records...";
+
+  const { data, error } = await db
+    .from("donors")
+    .select("id, full_name, blood_group, city, mobile, consent, public_search_consent, is_verified, created_at")
+    .eq("is_verified", false)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = "Could not load donor records.";
+    return;
+  }
+
+  area.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    area.textContent = "No pending donor records.";
+    return;
+  }
+
+  data.forEach((donor) => {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.margin = "10px 0";
+    item.style.border = "1px solid #ddd";
+    item.style.borderRadius = "10px";
+
+    item.innerHTML = `
+      <strong>${donor.full_name}</strong><br>
+      Blood Group: ${donor.blood_group}<br>
+      City: ${donor.city}<br>
+      Mobile: ${donor.mobile}<br>
+      Public Search Consent: ${donor.public_search_consent ? "Yes" : "No"}
+    `;
+
+    if (donor.consent && donor.public_search_consent) {
+      const button = document.createElement("button");
+      button.textContent = "Verify Donor";
+      button.onclick = () => verifyDonor(donor.id);
+      item.appendChild(button);
+    } else {
+      const note = document.createElement("p");
+      note.textContent = "Cannot verify: public search consent is missing.";
+      item.appendChild(note);
+    }
+
+    area.appendChild(item);
+  });
+}
+
+async function verifyDonor(id) {
+  const { data, error } = await db
+    .from("donors")
+    .update({ is_verified: true })
+    .eq("id", id)
+    .eq("is_verified", false)
+    .eq("public_search_consent", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Verification failed.");
+    return;
+  }
+
+  alert("Donor verified successfully.");
+  loadPendingDonors();
+}
+
+async function adminLogout() {
+  await db.auth.signOut();
+  document.getElementById("pendingDonors").innerHTML = "";
+  document.getElementById("adminMessage").textContent = "Logged out.";
 }
 </script>
 
