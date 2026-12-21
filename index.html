@@ -518,100 +518,84 @@ async function adminLogin() {
 }
 
 
+
 // LOAD ADMIN DASHBOARD
 async function loadAdminDashboard() {
   const pendingArea = document.getElementById("pendingDonors");
   const verifiedArea = document.getElementById("verifiedDonors");
+  const rejectedArea = document.getElementById("rejectedDonors");
 
-  pendingArea.textContent = "Loading pending donors...";
-  verifiedArea.textContent = "Loading verified donors...";
+  pendingArea.textContent = "Loading...";
+  verifiedArea.textContent = "Loading...";
+  rejectedArea.textContent = "Loading...";
 
   const { data, error } = await db
     .from("donors")
-    .select("id, full_name, blood_group, city, mobile, consent, public_search_consent, is_verified, created_at")
+    .select("id, full_name, blood_group, city, mobile, consent, public_search_consent, is_verified, is_rejected, rejection_reason, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
     pendingArea.textContent = "Could not load donor records.";
     verifiedArea.textContent = "";
+    rejectedArea.textContent = "";
     return;
   }
 
   const donors = data || [];
 
-  const pending = donors.filter(d => !d.is_verified);
-  const verified = donors.filter(d => d.is_verified);
+  const pending = donors.filter(d => !d.is_verified && !d.is_rejected);
+  const verified = donors.filter(d => d.is_verified && !d.is_rejected);
+  const rejected = donors.filter(d => d.is_rejected);
 
   document.getElementById("totalCount").textContent = donors.length;
   document.getElementById("pendingCount").textContent = pending.length;
   document.getElementById("verifiedCount").textContent = verified.length;
+  document.getElementById("rejectedCount").textContent = rejected.length;
 
   pendingArea.innerHTML = "";
   verifiedArea.innerHTML = "";
+  rejectedArea.innerHTML = "";
 
-  if (pending.length === 0) {
-    pendingArea.textContent = "No pending donor records.";
-  }
+  if (pending.length === 0) pendingArea.textContent = "No pending donors.";
 
   pending.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
-
-    const name = document.createElement("strong");
-    name.textContent = donor.full_name || "Unnamed donor";
-    item.appendChild(name);
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Blood Group: " + donor.blood_group +
-      " | City: " + donor.city +
-      " | Mobile: " + donor.mobile +
-      " | Public Search Consent: " +
-      (donor.public_search_consent ? "Yes" : "No");
-
-    item.appendChild(details);
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
 
     if (donor.consent && donor.public_search_consent) {
-      const button = document.createElement("button");
-      button.className = "btn";
-      button.textContent = "Verify Donor";
-      button.onclick = () => verifyDonor(donor.id);
-      item.appendChild(button);
-    } else {
-      const note = document.createElement("p");
-      note.textContent =
-        "Cannot verify: required consent is missing.";
-      item.appendChild(note);
+      const verifyButton = document.createElement("button");
+      verifyButton.className = "btn";
+      verifyButton.textContent = "Verify Donor";
+      verifyButton.onclick = () => verifyDonor(donor.id);
+      item.appendChild(verifyButton);
     }
+
+    const rejectButton = document.createElement("button");
+    rejectButton.className = "btn btn-outline";
+    rejectButton.textContent = "Reject Donor";
+    rejectButton.onclick = () => rejectDonor(donor.id);
+    item.appendChild(rejectButton);
 
     pendingArea.appendChild(item);
   });
 
-  if (verified.length === 0) {
-    verifiedArea.textContent = "No verified donors yet.";
-  }
+  if (verified.length === 0) verifiedArea.textContent = "No verified donors.";
 
   verified.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
-
-    const name = document.createElement("strong");
-    name.textContent = donor.full_name || "Unnamed donor";
-    item.appendChild(name);
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Blood Group: " + donor.blood_group +
-      " | City: " + donor.city +
-      " | Mobile: " + donor.mobile;
-
-    item.appendChild(details);
-
-    const status = document.createElement("p");
-    status.textContent = "Status: Verified";
-    item.appendChild(status);
-
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city;
     verifiedArea.appendChild(item);
+  });
+
+  if (rejected.length === 0) rejectedArea.textContent = "No rejected donors.";
+
+  rejected.forEach(donor => {
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
+    rejectedArea.appendChild(item);
   });
 }
 
@@ -637,7 +621,37 @@ async function verifyDonor(id) {
   await loadAdminDashboard();
 }
 
+// REJECT DONOR
+async function rejectDonor(id) {
+  const reason = prompt("Enter reason for rejection:");
 
+  if (reason === null) return;
+
+  if (!reason.trim()) {
+    alert("Please enter a rejection reason.");
+    return;
+  }
+
+  const { data, error } = await db
+    .from("donors")
+    .update({
+      is_rejected: true,
+      is_verified: false,
+      rejection_reason: reason.trim()
+    })
+    .eq("id", id)
+    .eq("is_verified", false)
+    .eq("is_rejected", false)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Rejection failed.");
+    return;
+  }
+
+  alert("Donor rejected successfully.");
+  await loadAdminDashboard();
+}
 // ADMIN LOGOUT
 async function adminLogout() {
   await db.auth.signOut();
@@ -646,10 +660,12 @@ async function adminLogout() {
 
   document.getElementById("pendingDonors").innerHTML = "";
   document.getElementById("verifiedDonors").innerHTML = "";
+document.getElementById("rejectedDonors").innerHTML = "";
 
   document.getElementById("totalCount").textContent = "0";
   document.getElementById("pendingCount").textContent = "0";
   document.getElementById("verifiedCount").textContent = "0";
+document.getElementById("rejectedCount").textContent = "0";
 
   document.getElementById("adminEmail").value = "";
   document.getElementById("adminPassword").value = "";
