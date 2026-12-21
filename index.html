@@ -538,6 +538,7 @@ async function loadAdminDashboard() {
     pendingArea.textContent = "Could not load donor records.";
     verifiedArea.textContent = "";
     rejectedArea.textContent = "";
+    alert(error.message);
     return;
   }
 
