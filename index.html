@@ -494,13 +494,20 @@ area.hidden = false;
     item.style.border = "1px solid #ddd";
     item.style.borderRadius = "10px";
 
-    item.innerHTML = `
-      <strong>${donor.full_name}</strong><br>
-      Blood Group: ${donor.blood_group}<br>
-      City: ${donor.city}<br>
-      Mobile: ${donor.mobile}<br>
-      Public Search Consent: ${donor.public_search_consent ? "Yes" : "No"}
-    `;
+    const name = document.createElement("strong");
+name.textContent = donor.full_name || "Unnamed donor";
+item.appendChild(name);
+item.appendChild(document.createElement("br"));
+
+const details = document.createElement("p");
+details.textContent =
+  "Blood Group: " + donor.blood_group +
+  " | City: " + donor.city +
+  " | Mobile: " + donor.mobile +
+  " | Public Search Consent: " +
+  (donor.public_search_consent ? "Yes" : "No");
+
+item.appendChild(details);
 
     if (donor.consent && donor.public_search_consent) {
       const button = document.createElement("button");
@@ -537,7 +544,11 @@ async function verifyDonor(id) {
 
 async function adminLogout() {
   await db.auth.signOut();
-  document.getElementById("pendingDonors").innerHTML = "";
+
+  const area = document.getElementById("pendingDonors");
+  area.innerHTML = "";
+  area.hidden = true;
+
   document.getElementById("adminMessage").textContent = "Logged out.";
 }
 </script>
