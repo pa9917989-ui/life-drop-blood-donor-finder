@@ -615,7 +615,14 @@ async function loadAdminDashboard() {
   verified.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
-    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city;
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
+
+    const unverifyButton = document.createElement("button");
+    unverifyButton.className = "btn btn-outline";
+    unverifyButton.textContent = "Move to Pending";
+    unverifyButton.onclick = () => moveDonorToPending(donor.id);
+    item.appendChild(unverifyButton);
+
     verifiedArea.appendChild(item);
   });
 
@@ -625,6 +632,13 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
+
+    const restoreButton = document.createElement("button");
+    restoreButton.className = "btn";
+    restoreButton.textContent = "Restore to Pending";
+    restoreButton.onclick = () => restoreRejectedDonor(donor.id);
+    item.appendChild(restoreButton);
+
     rejectedArea.appendChild(item);
   });
 }
@@ -685,6 +699,51 @@ async function rejectDonor(id) {
   alert("Donor rejected successfully.");
   await loadAdminDashboard();
 }
+// MOVE A VERIFIED DONOR BACK TO PENDING
+async function moveDonorToPending(id) {
+  if (!confirm("Move this verified donor back to pending status?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({ is_verified: false })
+    .eq("id", id)
+    .eq("is_verified", true)
+    .eq("is_rejected", false)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not update donor status.");
+    return;
+  }
+
+  alert("Donor moved to pending successfully.");
+  await loadAdminDashboard();
+}
+
+// RESTORE A REJECTED DONOR TO PENDING
+async function restoreRejectedDonor(id) {
+  if (!confirm("Restore this rejected donor to pending review?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({
+      is_rejected: false,
+      is_verified: false,
+      rejection_reason: null
+    })
+    .eq("id", id)
+    .eq("is_rejected", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not restore donor.");
+    return;
+  }
+
+  alert("Donor restored to pending successfully.");
+  await loadAdminDashboard();
+}
+
 // ADMIN LOGOUT
 async function adminLogout() {
   await db.auth.signOut();
