@@ -285,7 +285,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 
     <p id="adminMessage" class="notice"></p>
 
-    <div id="pendingDonors" class="cards"></div>
+    <div id="pendingDonors" class="cards" hidden></div>
 
     <button class="btn btn-outline" type="button"
       onclick="adminLogout()">
@@ -465,6 +465,7 @@ async function adminLogin() {
 
 async function loadPendingDonors() {
   const area = document.getElementById("pendingDonors");
+area.hidden = false;
 
   area.textContent = "Loading donor records...";
 
