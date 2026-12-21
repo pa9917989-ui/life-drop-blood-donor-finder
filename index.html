@@ -305,7 +305,10 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
       <div class="blood" id="verifiedCount">0</div>
       <h3>Verified Donors</h3>
     </div>
-
+<div class="card">
+  <div class="blood" id="rejectedCount">0</div>
+  <h3>Rejected Donors</h3>
+</div>
   </div>
 
   <h3>Pending Donors</h3>
@@ -313,7 +316,8 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 
   <h3>Verified Donors</h3>
   <div id="verifiedDonors" class="cards"></div>
-
+<h3>Rejected Donors</h3>
+<div id="rejectedDonors" class="cards"></div>
 </div>
 
     <button class="btn btn-outline" type="button"
@@ -358,6 +362,7 @@ async function searchDonors(){
    .from("donors")
    .select("blood_group, city")
    .eq("is_verified", true)
+   .eq("is_rejected", false)
    .eq("public_search_consent", true);
 
   if(blood){
