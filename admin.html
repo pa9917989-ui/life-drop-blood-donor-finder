@@ -4,95 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard | LIFE DROP</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261222-admin1">
 </head>
-<body>
-<header>
-  <a class="brand" href="index.html">❤️ LIFE <span>DROP</span></a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="find.html">Find Donors</a>
-    <a href="register.html">Register</a>
-    <a href="about.html">About</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="faq.html">FAQ</a>
-    <a href="admin.html">Admin</a>
+<body class="admin-poster-page">
+<div class="admin-shell">
+<aside class="admin-sidebar">
+  <a class="admin-side-brand" href="index.html"><span class="admin-drop-mark">♥</span><b>LIFE DROP</b><small>Donate Blood. Save Lives.</small></a>
+  <nav class="admin-side-nav">
+    <a class="active" href="#admin-top">⌂ <span>Dashboard</span></a>
+    <a href="#pending-section">♟ <span>Pending Donors</span></a>
+    <a href="#verified-section">✓ <span>Verified Donors</span></a>
+    <a href="#rejected-section">▣ <span>Rejected Donors</span></a>
+    <a href="find.html">⌕ <span>Find Donors</span></a>
+    <a href="faq.html">ⓘ <span>FAQ</span></a>
   </nav>
+  <div class="admin-side-note"><strong>♥</strong><p>Together we can<br>save more lives.</p></div>
+</aside>
+<div class="admin-main-column">
+<header class="admin-topbar" id="admin-top">
+  <div><span class="admin-top-icon">✚</span><div><h1>Admin Dashboard</h1><p>LIFE DROP – Blood Donor Finder</p></div></div>
+  <a href="index.html" class="admin-home-link">← Home</a>
 </header>
-<main>
-<section id="admin">
-  <div class="section-head">
-    <h2>Admin Dashboard</h2>
-    <p>Authorized LIFE DROP administrator only.</p>
-  </div>
-
-  <div class="panel">
-    <label for="adminEmail">Admin Email</label>
-    <input id="adminEmail" type="email"
-      placeholder="Enter admin email">
-
-    <br><br>
-
-    <label for="adminPassword">Password</label>
-    <input id="adminPassword" type="password"
-      placeholder="Enter password">
-
-    <button class="btn" id="adminLoginButton" type="button" onclick="adminLogin()">
-      Admin Login
-    </button>
-
-    <p id="adminMessage" class="notice"></p>
-
-    <div id="adminDashboard" hidden>
-
-  <h3>Admin Overview</h3>
-  <button class="btn btn-outline" type="button" onclick="loadAdminDashboard()">↻ Refresh Dashboard</button>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="blood" id="totalCount">0</div>
-      <h3>Total Donors</h3>
-    </div>
-
-    <div class="card">
-      <div class="blood" id="pendingCount">0</div>
-      <h3>Pending Donors</h3>
-    </div>
-
-    <div class="card">
-      <div class="blood" id="verifiedCount">0</div>
-      <h3>Verified Donors</h3>
-    </div>
-<div class="card">
-  <div class="blood" id="rejectedCount">0</div>
-  <h3>Rejected Donors</h3>
-</div>
-  </div>
-
-  <h3>Pending Donors</h3>
-  <div id="pendingDonors" class="cards"></div>
-
-  <h3>Verified Donors</h3>
-  <p class="notice">If a donor asks to stop appearing in public search, first confirm the request with them, then use the button on their record. This changes public-search consent to No; it does not delete their registration.</p>
-  <div id="verifiedDonors" class="cards"></div>
-<h3>Rejected Donors</h3>
-<div id="rejectedDonors" class="cards"></div>
-</div>
-
-    <button class="btn btn-outline" type="button"
-      onclick="adminLogout()">
-      Admin Logout
-    </button>
-  </div>
+<main class="admin-content">
+<section class="admin-welcome-banner">
+  <div class="admin-banner-drop">♥</div>
+  <div><h2>LIFE DROP</h2><h3>Donate Blood. Save Lives.</h3></div>
+  <blockquote>“Every Drop Counts.<br>Your kindness can give<br>someone hope.”</blockquote>
+  <div class="admin-banner-heart">♥</div><div class="admin-banner-bag">✚</div>
 </section>
+<section class="admin-login-panel">
+  <div class="admin-login-heading"><div><h2>Administrator Sign In</h2><p>Authorized LIFE DROP administrator only.</p></div><span>🔐 Secure Access</span></div>
+  <div class="admin-login-fields">
+    <div><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" placeholder="Enter admin email"></div>
+    <div><label for="adminPassword">Password</label><input id="adminPassword" type="password" placeholder="Enter password"></div>
+    <button class="btn admin-login-btn" id="adminLoginButton" type="button" onclick="adminLogin()">Admin Login</button>
+  </div>
+  <p id="adminMessage" class="notice"></p>
+</section>
+<div id="adminDashboard" hidden>
+  <div class="admin-overview-heading"><div><h2>Dashboard Overview</h2><p>Live counts from donor registrations.</p></div><button class="btn btn-outline" type="button" onclick="loadAdminDashboard()">↻ Refresh Dashboard</button></div>
+  <section class="admin-stat-grid">
+    <article class="admin-stat-card stat-total"><span>♟</span><div class="blood" id="totalCount">0</div><h3>Total Donors</h3></article>
+    <article class="admin-stat-card stat-pending"><span>▣</span><div class="blood" id="pendingCount">0</div><h3>Pending Donors</h3></article>
+    <article class="admin-stat-card stat-verified"><span>✓</span><div class="blood" id="verifiedCount">0</div><h3>Verified Donors</h3></article>
+    <article class="admin-stat-card stat-rejected"><span>♥</span><div class="blood" id="rejectedCount">0</div><h3>Rejected Donors</h3></article>
+  </section>
+  <section class="admin-record-section" id="pending-section"><div class="admin-record-heading"><span>▣</span><div><h2>Pending Donors</h2><p>Review new donor registrations.</p></div></div><div id="pendingDonors" class="admin-record-grid"></div></section>
+  <section class="admin-record-section" id="verified-section"><div class="admin-record-heading"><span>✓</span><div><h2>Verified Donors</h2><p>Manage verified donor listings.</p></div></div><p class="notice admin-privacy-note">If a donor asks to stop appearing in public search, confirm the request first. Removing public-search consent does not delete their registration.</p><div id="verifiedDonors" class="admin-record-grid"></div></section>
+  <section class="admin-record-section" id="rejected-section"><div class="admin-record-heading"><span>♥</span><div><h2>Rejected Donors</h2><p>Review and restore rejected records when appropriate.</p></div></div><div id="rejectedDonors" class="admin-record-grid"></div></section>
+</div>
+<div class="admin-logout-row"><button class="btn btn-outline" type="button" onclick="adminLogout()">↪ Admin Logout</button></div>
 </main>
-<footer>
-  <strong>❤️ LIFE DROP</strong>
-  <p>Every Drop Saves a Life</p>
-  <p>College Project | 2026</p>
-  <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
-</footer>
+<footer class="admin-footer"><strong>❤️ LIFE DROP</strong><p>Every Drop Saves a Life · College Project | 2026</p><p>Educational demonstration only. Not a real blood donation or emergency service.</p></footer>
+</div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
