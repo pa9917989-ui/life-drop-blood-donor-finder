@@ -39,10 +39,8 @@
           <div class="register-reference-email">
             <label for="donorEmail">Email Address</label>
             <input id="donorEmail" type="email" autocomplete="email" placeholder="Enter your email address">
-            <button class="btn register-reference-email-btn" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send 6-Digit OTP</button>
-            <input id="donorOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit OTP" aria-label="6-digit email verification code" hidden>
-            <button class="btn register-reference-email-btn" id="verifyDonorOtpButton" type="button" onclick="verifyDonorOtp()" hidden>Verify OTP</button>
-            <p id="donorAuthMessage" class="notice">Enter your email, request a 6-digit code, and verify it before registering.</p>
+            <button class="btn register-reference-email-btn" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send Secure Sign-in Link</button>
+            <p id="donorAuthMessage" class="notice">Enter your email and open the secure sign-in link in this same browser to verify it.</p>
           </div>
           <div class="register-reference-fields">
             <div><label for="name">Full Name</label><input id="name" required placeholder="Enter your full name" autocomplete="name"></div>
@@ -62,6 +60,6 @@
   <div class="safety-notice register-reference-safety"><strong>Important safety information</strong><p>LIFE DROP is a college project and does not confirm real-time donor availability, medical eligibility or blood compatibility. For an urgent blood requirement, contact an authorized blood bank or hospital directly. Do not delay medical care while using this project.</p></div>
 </main>
 <footer><strong>❤️ LIFE DROP</strong><p>Every Drop Saves a Life</p><p>College Project | 2026</p><p>Educational demonstration only. Not a real blood donation or emergency service.</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261222-email-otp1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=20261222-magic-link1"></script>
 </body>
 </html>
