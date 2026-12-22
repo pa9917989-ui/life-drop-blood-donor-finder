@@ -77,6 +77,9 @@ input:focus,select:focus{border-color:var(--red)}
 .card h3{margin:14px 0 6px;font-size:16px}
 .card p{color:var(--muted);font-size:13px;margin:5px 0}
 .form-note,.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+.safety-notice{max-width:850px;margin:18px auto 0;padding:18px 20px;background:#fff4e5;border:1px solid #f2d29c;border-left:5px solid #d97706;border-radius:12px;color:#653d0b;line-height:1.65;font-size:13px}
+.safety-notice strong{display:block;margin-bottom:6px}
+.safety-notice p{margin:6px 0}
 .consent-row{
   margin-top:18px;display:flex;gap:10px;align-items:flex-start;
   font-size:13px;line-height:1.6;font-weight:normal
@@ -181,9 +184,11 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
     </div>
   </div>
 
-  <p class="notice">
-    Important: LIFE DROP is an educational college project. Donor listings are shown only after verification and separate public-search consent. This website is not an emergency service. For blood requirements, contact an authorized blood bank or hospital.
-  </p>
+  <div class="safety-notice" role="note" aria-label="Important blood safety notice">
+    <strong>⚠️ Important blood safety notice</strong>
+    <p>LIFE DROP is a college project and does not confirm real-time donor availability, medical eligibility or blood compatibility. A listing is not a guarantee that a donor can donate.</p>
+    <p><strong>For an urgent blood requirement, contact an authorized blood bank or hospital directly.</strong> Do not delay medical care while using this project.</p>
+  </div>
 </section>
 
 <section id="register">
@@ -592,6 +597,10 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
+    const consentInfo = document.createElement("p");
+    consentInfo.className = "notice";
+    consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
+    item.appendChild(consentInfo);
 
     if (donor.consent) {
       const verifyButton = document.createElement("button");
@@ -616,6 +625,10 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
+    const consentInfo = document.createElement("p");
+    consentInfo.className = "notice";
+    consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
+    item.appendChild(consentInfo);
 
     const unverifyButton = document.createElement("button");
     unverifyButton.className = "btn btn-outline";
