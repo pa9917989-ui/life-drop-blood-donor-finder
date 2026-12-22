@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | LIFE DROP</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">❤️ LIFE <span>DROP</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="find.html">Find Donors</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="faq.html">FAQ</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+<main>
+<section id="admin">
+  <div class="section-head">
+    <h2>Admin Dashboard</h2>
+    <p>Authorized LIFE DROP administrator only.</p>
+  </div>
+
+  <div class="panel">
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email"
+      placeholder="Enter admin email">
+
+    <br><br>
+
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password"
+      placeholder="Enter password">
+
+    <button class="btn" id="adminLoginButton" type="button" onclick="adminLogin()">
+      Admin Login
+    </button>
+
+    <p id="adminMessage" class="notice"></p>
+
+    <div id="adminDashboard" hidden>
+
+  <h3>Admin Overview</h3>
+  <button class="btn btn-outline" type="button" onclick="loadAdminDashboard()">↻ Refresh Dashboard</button>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="blood" id="totalCount">0</div>
+      <h3>Total Donors</h3>
+    </div>
+
+    <div class="card">
+      <div class="blood" id="pendingCount">0</div>
+      <h3>Pending Donors</h3>
+    </div>
+
+    <div class="card">
+      <div class="blood" id="verifiedCount">0</div>
+      <h3>Verified Donors</h3>
+    </div>
+<div class="card">
+  <div class="blood" id="rejectedCount">0</div>
+  <h3>Rejected Donors</h3>
+</div>
+  </div>
+
+  <h3>Pending Donors</h3>
+  <div id="pendingDonors" class="cards"></div>
+
+  <h3>Verified Donors</h3>
+  <p class="notice">If a donor asks to stop appearing in public search, first confirm the request with them, then use the button on their record. This changes public-search consent to No; it does not delete their registration.</p>
+  <div id="verifiedDonors" class="cards"></div>
+<h3>Rejected Donors</h3>
+<div id="rejectedDonors" class="cards"></div>
+</div>
+
+    <button class="btn btn-outline" type="button"
+      onclick="adminLogout()">
+      Admin Logout
+    </button>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>❤️ LIFE DROP</strong>
+  <p>Every Drop Saves a Life</p>
+  <p>College Project | 2026</p>
+  <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
