@@ -162,6 +162,10 @@ async function sendDonorSignInLink() {
   message.textContent = "Sending secure sign-in link...";
 
   try {
+    // Clear any previous administrator or donor session before starting a new donor sign-in.
+    const { error: signOutError } = await db.auth.signOut();
+    if (signOutError) throw signOutError;
+
     const { error } = await db.auth.signInWithOtp({
       email,
       options: {
