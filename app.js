@@ -99,21 +99,52 @@ function clearSearch(){
 }
 
 // DONOR EMAIL MAGIC-LINK AUTHENTICATION
+// Donor verification is kept separate from administrator sign-in.
 let donorOtpVerified = false;
 let verifiedDonorEmail = "";
 
+function clearDonorSignIn(messageText) {
+  donorOtpVerified = false;
+  verifiedDonorEmail = "";
+  const emailInput = document.getElementById("donorEmail");
+  const message = document.getElementById("donorAuthMessage");
+  if (emailInput) {
+    emailInput.readOnly = false;
+  }
+  if (message && messageText) message.textContent = messageText;
+}
+
 function setDonorSignedIn(user) {
-  if (!user || !user.email) return;
+  if (!user || !user.email || !document.getElementById("donorEmail")) return;
   donorOtpVerified = true;
   verifiedDonorEmail = user.email.toLowerCase();
   const emailInput = document.getElementById("donorEmail");
   const message = document.getElementById("donorAuthMessage");
-  if (emailInput) {
-    emailInput.value = verifiedDonorEmail;
-    emailInput.readOnly = true;
-  }
+  emailInput.value = verifiedDonorEmail;
+  emailInput.readOnly = true;
   if (message) {
     message.textContent = "Email verified. You are signed in. You can now submit donor registration.";
+  }
+}
+
+async function syncDonorSession(user) {
+  if (!user || !user.email || !document.getElementById("donorEmail")) {
+    clearDonorSignIn();
+    return;
+  }
+
+  // Never treat an administrator session as donor email verification.
+  try {
+    const { data, error } = await db.rpc("is_life_drop_admin");
+    if (error) throw error;
+    if (data === true) {
+      clearDonorSignIn("Administrator account detected. Please use a separate donor email to register.");
+      return;
+    }
+    setDonorSignedIn(user);
+  } catch (error) {
+    console.error("Could not confirm donor session type:", error);
+    clearDonorSignIn("Could not confirm this account. Please sign in with your donor email again.");
   }
 }
 
@@ -140,8 +171,7 @@ async function sendDonorSignInLink() {
     });
     if (error) throw error;
 
-    donorOtpVerified = false;
-    verifiedDonorEmail = "";
+    clearDonorSignIn("You are signed out. Sign in with your donor email to continue.");
     message.textContent = "Secure sign-in link sent. Open it from this device/browser. You will return to LIFE DROP automatically.";
   } catch (error) {
     console.error("Donor sign-in link error:", error);
@@ -155,7 +185,7 @@ async function restoreDonorSession() {
   try {
     const { data, error } = await db.auth.getSession();
     if (!error && data.session && data.session.user) {
-      setDonorSignedIn(data.session.user);
+      await syncDonorSession(data.session.user);
     }
   } catch (error) {
     console.error("Could not restore donor session:", error);
@@ -164,14 +194,14 @@ async function restoreDonorSession() {
 
 db.auth.onAuthStateChange((event, session) => {
   if (session && session.user) {
-    setDonorSignedIn(session.user);
+    syncDonorSession(session.user);
   } else if (event === "SIGNED_OUT") {
     donorOtpVerified = false;
     verifiedDonorEmail = "";
   }
 });
 
-// REGISTER DONOR - REQUIRES EMAIL OTP VERIFICATION
+// REGISTER DONOR - REQUIRES VERIFIED EMAIL MAGIC LINK
 async function registerDonor(event) {
   event.preventDefault();
 
@@ -180,7 +210,7 @@ async function registerDonor(event) {
   const button = event.submitter;
 
   if (!donorOtpVerified || email !== verifiedDonorEmail) {
-    message.textContent = "Please verify your email with OTP before registering.";
+    message.textContent = "Please verify your email using the secure sign-in link before registering.";
     return;
   }
 
@@ -192,6 +222,10 @@ async function registerDonor(event) {
     if (userError || !userData.user || userData.user.email.toLowerCase() !== verifiedDonorEmail) {
       throw new Error("Your verified donor session has expired. Please verify your email again.");
     }
+
+    const { data: adminStatus, error: adminCheckError } = await db.rpc("is_life_drop_admin");
+    if (adminCheckError) throw new Error("Could not confirm donor account permissions. Please try again.");
+    if (adminStatus === true) throw new Error("Please sign out of the administrator account and use a separate donor email.");
 
     const donor = {
       full_name: document.getElementById("name").value.trim(),
