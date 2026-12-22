@@ -262,6 +262,8 @@ async function registerDonor(event) {
 
   button.disabled = true;
   button.textContent = "Registering...";
+  message.textContent = "Submitting your registration securely...";
+  message.setAttribute("role", "status");
 
   try {
     const { data: userData, error: userError } = await db.auth.getUser();
@@ -311,18 +313,19 @@ async function registerDonor(event) {
       throw error;
     }
 
-    alert("Registration successful! Your details have been submitted for admin verification.");
     document.getElementById("donorForm").reset();
     document.getElementById("donorEmail").readOnly = false;
     donorOtpVerified = false;
     verifiedDonorEmail = "";
-    message.textContent = "Registration submitted. Request a new sign-in link if you need to register another donor record.";
+    message.textContent = "Registration successful! Your details have been submitted for administrator review. Request a new secure sign-in link if you need to register another donor record.";
+    message.setAttribute("role", "status");
   } catch (error) {
     console.error("Registration error:", error);
-    alert(error.message || "Registration failed. Please try again.");
+    message.textContent = error.message || "Registration failed. Please check your connection and try again.";
+    message.setAttribute("role", "alert");
   } finally {
     button.disabled = false;
-    button.textContent = "Register as Donor";
+    button.textContent = "Register Now →";
   }
 }
 // LIFE DROP ADMIN SYSTEM
