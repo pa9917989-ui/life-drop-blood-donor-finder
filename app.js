@@ -182,6 +182,34 @@ async function sendDonorSignInLink() {
   }
 }
 
+async function checkDonorSession() {
+  const message = document.getElementById("donorAuthMessage");
+  const button = document.getElementById("checkDonorSessionButton");
+  if (button) button.disabled = true;
+  if (message) message.textContent = "Checking your secure email session...";
+  try {
+    const { data, error } = await db.auth.getUser();
+    if (error) throw error;
+    const user = data && data.user;
+    const enteredEmail = document.getElementById("donorEmail").value.trim().toLowerCase();
+    if (!user || !user.email || user.email.toLowerCase() !== enteredEmail) {
+      clearDonorSignIn("No active verified session found for this email. Please use Send Secure Sign-in Link.");
+      return;
+    }
+    if (!user.email_confirmed_at && !user.confirmed_at) {
+      clearDonorSignIn("This email is not verified yet. Please open the secure sign-in link in this same browser.");
+      return;
+    }
+    setDonorSignedIn(user);
+    if (message) message.textContent = "Session check successful: your email is verified and your secure session is active.";
+  } catch (error) {
+    console.error("Donor session check failed:", error);
+    clearDonorSignIn("Session check failed or expired. Please use Send Secure Sign-in Link again after the email limit resets.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 async function restoreDonorSession() {
   const message = document.getElementById("donorAuthMessage");
   try {
