@@ -244,6 +244,20 @@ async function registerDonor(event) {
     if (adminCheckError) throw new Error("Could not confirm donor account permissions. Please try again.");
     if (adminStatus === true) throw new Error("Please sign out of the administrator account and use a separate donor email.");
 
+    // Prevent the same signed-in account from creating multiple donor records.
+    const { data: existingDonor, error: existingDonorError } = await db
+      .from("donors")
+      .select("id")
+      .eq("auth_user_id", userData.user.id)
+      .maybeSingle();
+
+    if (existingDonorError) {
+      throw new Error("Could not check whether this email already has a donor registration. Please try again.");
+    }
+    if (existingDonor) {
+      throw new Error("A donor registration already exists for this verified email. Please contact the LIFE DROP administrator if you need to update it.");
+    }
+
     const donor = {
       full_name: document.getElementById("name").value.trim(),
       blood_group: document.getElementById("group").value,
@@ -258,7 +272,12 @@ async function registerDonor(event) {
     };
 
     const { error } = await db.from("donors").insert([donor]);
-    if (error) throw error;
+    if (error) {
+      if (error.code === "23505") {
+        throw new Error("A donor registration already exists for this verified email. Please contact the LIFE DROP administrator if you need to update it.");
+      }
+      throw error;
+    }
 
     alert("Registration successful! Your details have been submitted for admin verification.");
     document.getElementById("donorForm").reset();
