@@ -22,8 +22,8 @@ const people=[
 const sections=["Pending Donors","Verified Donors","Rejected Donors"];
 const root=document.getElementById("sections");
 sections.forEach((heading,index)=>{
- const section=document.createElement("section");section.className="section";
- section.innerHTML='<h2>'+heading+'</h2><div class="controls"><input aria-label="Search name or city" placeholder="Search name or city"><select aria-label="Blood group"><option value="">All blood groups</option>'+groups.map(g=>'<option>'+g+'</option>').join("")+'</select></div><div class="cards"></div><div class="pager"><button class="prev">Previous</button><span class="info" aria-live="polite"></span><button class="next">Next</button></div>';
+ const section=document.createElement("section");section.className="section";section.id="preview-"+["pending","verified","rejected"][index];
+ section.innerHTML='<h2>'+heading+'</h2><div class="controls"><input aria-label="Search name or city" placeholder="Search name or city"><select aria-label="Blood group"><option value="">All blood groups</option>'+groups.map(g=>'<option>'+g+'</option>').join("")+'</select></div><div class="cards"></div><div class="pager"><button class="prev">Previous page — '+heading+'</button><span class="info" aria-live="polite"></span><button class="next">Next page — '+heading+'</button></div>';
  root.appendChild(section);
  const input=section.querySelector("input"),select=section.querySelector("select"),cards=section.querySelector(".cards"),info=section.querySelector(".info"),prev=section.querySelector(".prev"),next=section.querySelector(".next");
  let page=1;const size=6;
