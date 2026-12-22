@@ -431,6 +431,8 @@ async function loadAdminDashboard() {
 
 // VERIFY DONOR
 async function verifyDonor(id) {
+  if (!confirm("Verify this donor after checking the registration and consent details?")) return;
+
   const { data, error } = await db
     .from("donors")
     .update({
