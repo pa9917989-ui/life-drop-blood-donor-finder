@@ -422,6 +422,25 @@ async function loadAdminDashboard() {
 
   const donors = data || [];
 
+  // Flag repeated, valid 10-digit mobile numbers for administrator review only.
+  // This does not change, hide, reject, or delete any donor record.
+  const mobileCounts = new Map();
+  donors.forEach(donor => {
+    const normalizedMobile = String(donor.mobile || "").replace(/\D/g, "");
+    if (/^\d{10}$/.test(normalizedMobile)) {
+      mobileCounts.set(normalizedMobile, (mobileCounts.get(normalizedMobile) || 0) + 1);
+    }
+  });
+  const appendDuplicateWarning = (item, donor) => {
+    const normalizedMobile = String(donor.mobile || "").replace(/\D/g, "");
+    if (/^\d{10}$/.test(normalizedMobile) && mobileCounts.get(normalizedMobile) > 1) {
+      const warning = document.createElement("p");
+      warning.className = "notice";
+      warning.textContent = "Possible duplicate mobile number — manually review this record. No automatic action has been taken.";
+      item.appendChild(warning);
+    }
+  };
+
   const pending = donors.filter(d => !d.is_verified && !d.is_rejected);
   const verified = donors.filter(d => d.is_verified && !d.is_rejected);
   const rejected = donors.filter(d => d.is_rejected);
@@ -445,6 +464,7 @@ async function loadAdminDashboard() {
     consentInfo.className = "notice";
     consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
     item.appendChild(consentInfo);
+    appendDuplicateWarning(item, donor);
 
     if (donor.consent) {
       const verifyButton = document.createElement("button");
@@ -473,6 +493,7 @@ async function loadAdminDashboard() {
     consentInfo.className = "notice";
     consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
     item.appendChild(consentInfo);
+    appendDuplicateWarning(item, donor);
 
     const unverifyButton = document.createElement("button");
     unverifyButton.className = "btn btn-outline";
@@ -502,6 +523,7 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
+    appendDuplicateWarning(item, donor);
 
     const restoreButton = document.createElement("button");
     restoreButton.className = "btn";
