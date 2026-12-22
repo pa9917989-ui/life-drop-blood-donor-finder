@@ -364,6 +364,7 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
   <div id="pendingDonors" class="cards"></div>
 
   <h3>Verified Donors</h3>
+  <p class="notice">If a donor asks to stop appearing in public search, first confirm the request with them, then use the button on their record. This changes public-search consent to No; it does not delete their registration.</p>
   <div id="verifiedDonors" class="cards"></div>
 <h3>Rejected Donors</h3>
 <div id="rejectedDonors" class="cards"></div>
@@ -677,6 +678,19 @@ async function loadAdminDashboard() {
     unverifyButton.onclick = () => moveDonorToPending(donor.id);
     item.appendChild(unverifyButton);
 
+    if (donor.public_search_consent) {
+      const hideButton = document.createElement("button");
+      hideButton.className = "btn btn-outline";
+      hideButton.textContent = "Remove from Public Search";
+      hideButton.onclick = () => removeFromPublicSearch(donor.id);
+      item.appendChild(hideButton);
+    } else {
+      const hiddenNote = document.createElement("p");
+      hiddenNote.className = "notice";
+      hiddenNote.textContent = "Not listed in public search (consent not enabled).";
+      item.appendChild(hiddenNote);
+    }
+
     verifiedArea.appendChild(item);
   });
 
@@ -719,6 +733,26 @@ async function verifyDonor(id) {
   }
 
   alert("Donor verified successfully.");
+  await loadAdminDashboard();
+}
+
+// REMOVE A DONOR FROM PUBLIC SEARCH AFTER CONFIRMING THEIR REQUEST
+async function removeFromPublicSearch(id) {
+  if (!confirm("Confirm that this donor has requested to stop appearing in public search?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({ public_search_consent: false })
+    .eq("id", id)
+    .eq("public_search_consent", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not remove this donor from public search.");
+    return;
+  }
+
+  alert("Donor removed from public search. Their record remains in the admin dashboard.");
   await loadAdminDashboard();
 }
 
