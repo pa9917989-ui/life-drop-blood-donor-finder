@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Donor | LIFE DROP</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">❤️ LIFE <span>DROP</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="find.html">Find Donors</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="faq.html">FAQ</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+<main>
+<section id="register">
+  <div class="section-head">
+    <h2>Become a Blood Donor</h2>
+    <p>Register your interest in voluntary blood donation.</p>
+  </div>
+
+  <div class="panel">
+    <form id="donorForm" onsubmit="registerDonor(event)">
+
+      <div class="card" style="margin-bottom:20px">
+        <h3 style="margin-top:0">Donor Email Sign-in</h3>
+        <label for="donorEmail">Email ID</label>
+        <input id="donorEmail" type="email" autocomplete="email" placeholder="Enter your email address">
+        <button class="btn" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send Secure Sign-in Link</button>
+        <p id="donorAuthMessage" class="notice">Enter your email and open the secure sign-in link sent by Supabase. You will return here automatically.</p>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="name">Full Name</label>
+          <input id="name" required placeholder="Enter your name">
+        </div>
+
+        <div>
+          <label for="group">Blood Group</label>
+          <select id="group" required>
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="regcity">City</label>
+          <input id="regcity" required placeholder="Enter your city">
+        </div>
+
+        <div>
+          <label for="mobile">Mobile Number</label>
+          <input id="mobile" required type="tel"
+            inputmode="numeric" pattern="[0-9]{10}"
+            maxlength="10" placeholder="10-digit mobile number">
+        </div>
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="consent" required>
+        <span>
+          I agree to register as a voluntary blood donor. I understand that my registration details will be stored in the LIFE DROP project database.
+        </span>
+      </label>
+
+      <label class="consent-row">
+        <input type="checkbox" id="publicSearchConsent">
+        <span>
+          I separately agree to let my blood group and city appear in public donor searches after verification. My name and mobile number must not be displayed publicly.
+        </span>
+      </label>
+
+      <button class="btn" type="submit">Register as Donor</button>
+    </form>
+
+    <p class="form-note">
+      Your registration details are stored in the project database. Your name and mobile number are not included in public donor search results. Public listings require your separate consent and verification.
+    </p>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>❤️ LIFE DROP</strong>
+  <p>Every Drop Saves a Life</p>
+  <p>College Project | 2026</p>
+  <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
