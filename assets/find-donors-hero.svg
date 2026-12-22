@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Find Blood Donors — LIFE DROP</title><desc id="d">A red blood drop and heart beside a phone showing a donor search map.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff7f8"/><stop offset="1" stop-color="#ffe0e8"/></linearGradient>
+ <linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff526f"/><stop offset=".55" stop-color="#df123e"/><stop offset="1" stop-color="#990d30"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff0f3"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#8c1234" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1200" height="700" rx="34" fill="url(#bg)"/>
+<circle cx="300" cy="340" r="250" fill="#fff" opacity=".55"/><circle cx="300" cy="340" r="205" fill="none" stroke="#f5bdca" stroke-width="3"/>
+<path d="M40 340h90l28-48 35 98 34-65 28 15h70" fill="none" stroke="#ed3157" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<g filter="url(#shadow)">
+ <path d="M302 116C270 184 150 298 150 405a152 152 0 0 0 304 0c0-107-120-221-152-289Z" fill="url(#red)"/>
+ <path d="M290 178c-24 45-73 98-90 146" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" opacity=".24"/>
+ <path d="M302 306v144M230 378h144" stroke="#fff" stroke-width="29" stroke-linecap="round"/>
+</g>
+<path d="M88 554c90-80 180-92 268-42 40 22 72 51 118 58 28 4 48 22 43 42-5 20-28 28-55 22-78-17-125-46-177-45-62 1-113 30-197 19Z" fill="#f4b4c2" opacity=".8"/>
+<g filter="url(#shadow)" transform="rotate(7 760 345)">
+ <rect x="610" y="60" width="300" height="560" rx="42" fill="#22202a"/>
+ <rect x="624" y="76" width="272" height="528" rx="31" fill="url(#screen)"/>
+ <rect x="716" y="88" width="82" height="12" rx="6" fill="#25232c"/>
+ <text x="760" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#25202a">LIFE <tspan fill="#d7193f">DROP</tspan></text>
+ <text x="760" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#74656d">Donate Blood. Save Lives.</text>
+ <rect x="648" y="202" width="224" height="55" rx="27" fill="#d7193f"/>
+ <circle cx="680" cy="229" r="11" fill="none" stroke="#fff" stroke-width="4"/><path d="m688 237 10 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <text x="775" y="236" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">Find Donors...</text>
+ <rect x="647" y="278" width="226" height="175" rx="18" fill="#e7f0ed"/>
+ <path d="M647 326h226M647 382h226M700 278v175M770 278v175M837 278v175" stroke="#fff" stroke-width="7"/>
+ <path d="m647 420 80-70 68 35 78-86" fill="none" stroke="#b7d5c7" stroke-width="8"/>
+ <g fill="#d7193f"><path d="M752 310c-17 22-28 34-28 48a28 28 0 0 0 56 0c0-14-11-26-28-48Z"/><path d="M835 354c-10 13-17 21-17 30a17 17 0 0 0 34 0c0-9-7-17-17-30Z"/><path d="M681 371c-9 12-15 19-15 27a15 15 0 0 0 30 0c0-8-6-15-15-27Z"/></g>
+ <rect x="648" y="468" width="224" height="113" rx="18" fill="#fff" stroke="#f0dce2"/>
+ <circle cx="690" cy="509" r="24" fill="#ffe3e9"/><text x="690" y="517" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="900" fill="#d7193f">A+</text>
+ <text x="728" y="500" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#30242b">Verified donor</text>
+ <text x="728" y="522" font-family="Arial,sans-serif" font-size="13" fill="#776871">City search result</text>
+ <rect x="728" y="536" width="115" height="29" rx="14" fill="#d7193f"/><text x="785" y="556" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">View details</text>
+</g>
+<g font-family="Arial,sans-serif">
+ <text x="970" y="180" font-size="26" font-weight="800" fill="#9f1235" text-anchor="middle" letter-spacing="4">LIFE DROP</text>
+ <text x="970" y="270" font-size="66" font-weight="900" fill="#211820" text-anchor="middle">Find</text>
+ <text x="970" y="345" font-size="66" font-weight="900" fill="#d7193f" text-anchor="middle">Blood</text>
+ <text x="970" y="420" font-size="66" font-weight="900" fill="#d7193f" text-anchor="middle">Donors</text>
+ <text x="970" y="468" font-size="22" font-style="italic" font-weight="700" fill="#392832" text-anchor="middle">Search. Connect. Save Lives.</text>
+ <g font-size="19" fill="#382a31"><circle cx="865" cy="530" r="15" fill="#d7193f"/><path d="M858 530h14m-7-7v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="894" y="537">Search by blood group &amp; city</text>
+ <circle cx="865" cy="579" r="15" fill="#d7193f"/><path d="m858 579 5 5 10-12" fill="none" stroke="#fff" stroke-width="3"/><text x="894" y="586">Verified, opted-in listings</text></g>
+</g>
+<path d="M0 652Q300 620 600 660T1200 650V700H0Z" fill="#b70f35"/>
+<text x="600" y="684" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">Every Drop Gives Hope  ♥</text>
+</svg>
