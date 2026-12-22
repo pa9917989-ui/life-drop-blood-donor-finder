@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFE DROP — Safe Admin Filter Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font:16px Arial,sans-serif;background:#f5f7fb;color:#18212f}.wrap{max-width:900px;margin:auto}h1{color:#b51f36}.notice{background:#fff4d6;padding:12px;border-radius:10px;margin:14px 0}.section{background:white;padding:16px;margin:16px 0;border-radius:12px;box-shadow:0 2px 10px #0001}.controls{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:12px 0}input,select,button{padding:11px;border:1px solid #ccd3df;border-radius:8px;font-size:15px}button{background:#b51f36;color:white;border:0;cursor:pointer}.cards{display:grid;gap:8px}.person{padding:12px;border:1px solid #e1e5ec;border-radius:8px}.muted{color:#657184;font-size:14px}.pager{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.pager button:disabled{opacity:.4}@media(max-width:520px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<h1>♥ LIFE DROP — Admin Filter Preview</h1>
+<p class="notice"><b>SAFE TEST ONLY:</b> All records below are fictional. This page does not connect to Supabase, does not load real donors, and cannot change donor records.</p>
+<div id="sections"></div>
+<p class="muted">Preview fixture · 14 fictional records per section · 6 cards per page</p>
+</main>
+<script>
+const groups=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const people=[
+["Asha","Delhi","A+"],["Bala","Mumbai","B+"],["Chitra","Bengaluru","O+"],["Dev","Mysuru","AB+"],["Esha","Delhi","A+"],["Farhan","Pune","O-"],["Gita","Mumbai","A-"],["Hari","Delhi","B+"],["Ira","Chennai","AB-"],["Jai","Mysuru","O+"],["Kavi","Pune","A+"],["Lata","Delhi","B-"],["Manu","Mumbai","AB+"],["Nila","Bengaluru","O-"]
+];
+const sections=["Pending Donors","Verified Donors","Rejected Donors"];
+const root=document.getElementById("sections");
+sections.forEach((heading,index)=>{
+ const section=document.createElement("section");section.className="section";
+ section.innerHTML='<h2>'+heading+'</h2><div class="controls"><input aria-label="Search name or city" placeholder="Search name or city"><select aria-label="Blood group"><option value="">All blood groups</option>'+groups.map(g=>'<option>'+g+'</option>').join("")+'</select></div><div class="cards"></div><div class="pager"><button class="prev">Previous</button><span class="info" aria-live="polite"></span><button class="next">Next</button></div>';
+ root.appendChild(section);
+ const input=section.querySelector("input"),select=section.querySelector("select"),cards=section.querySelector(".cards"),info=section.querySelector(".info"),prev=section.querySelector(".prev"),next=section.querySelector(".next");
+ let page=1;const size=6;
+ function render(){const q=input.value.trim().toLowerCase(),g=select.value;const filtered=people.filter(p=>(p[0]+" "+p[1]).toLowerCase().includes(q)&&(!g||p[2]===g));const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(page,pages);cards.innerHTML="";filtered.slice((page-1)*size,page*size).forEach(p=>{const el=document.createElement("div");el.className="person";el.textContent=p[0]+" · "+p[2]+" · "+p[1]+" · Fictional test record";cards.appendChild(el)});info.textContent=filtered.length?((page-1)*size+1)+"–"+Math.min(page*size,filtered.length)+" of "+filtered.length:"0 results";if(!filtered.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No matching fictional records.";cards.appendChild(empty)}prev.disabled=page===1;next.disabled=page===pages}
+ input.addEventListener("input",()=>{page=1;render()});select.addEventListener("change",()=>{page=1;render()});prev.addEventListener("click",()=>{page--;render()});next.addEventListener("click",()=>{page++;render()});render();
+});
+</script></body></html>
