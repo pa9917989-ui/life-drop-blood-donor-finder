@@ -40,7 +40,7 @@
             <label for="donorEmail">Email Address</label>
             <input id="donorEmail" type="email" autocomplete="email" placeholder="Enter your email address">
             <button class="btn register-reference-email-btn" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send Secure Sign-in Link</button>
-            <p id="donorAuthMessage" class="notice">Enter your email and open the secure sign-in link in this same browser to verify it.</p>
+            <p id="donorAuthMessage" class="notice" role="status" aria-live="polite">Enter your email and open the secure sign-in link in this same browser to verify it.</p>
             <button class="btn" id="checkDonorSessionButton" type="button" onclick="checkDonorSession()">Check Email Session</button>
           </div>
           <div class="register-reference-fields">
@@ -52,7 +52,7 @@
           <label class="consent-row register-reference-consent"><input type="checkbox" id="consent" required><span>I agree to register as a voluntary blood donor and understand my details will be stored securely in the LIFE DROP project database.</span></label>
           <label class="consent-row register-reference-consent"><input type="checkbox" id="publicSearchConsent"><span>I separately agree to show my blood group and city in public donor searches after verification. My name and mobile number will not be shown publicly.</span></label>
           <button class="btn register-reference-submit" type="submit">Register Now <span>→</span></button>
-          <p class="form-note">Your registration will be reviewed by an authorized administrator before any public listing.</p>
+          <p class="form-note">Each verified email can submit one registration. Shared mobile numbers are not automatically blocked and may be flagged for manual administrator review. Your registration will be reviewed before any public listing.</p>
         </form>
       </div>
       <div class="register-reference-promise">❤️ Your kindness can save a life.</div>
