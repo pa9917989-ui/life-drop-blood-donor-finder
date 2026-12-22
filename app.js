@@ -431,6 +431,15 @@ async function loadAdminDashboard() {
       mobileCounts.set(normalizedMobile, (mobileCounts.get(normalizedMobile) || 0) + 1);
     }
   });
+  const duplicateGroups = new Map();
+  donors.forEach(donor => {
+    const normalizedMobile = String(donor.mobile || "").replace(/\D/g, "");
+    if (/^\d{10}$/.test(normalizedMobile) && mobileCounts.get(normalizedMobile) > 1) {
+      if (!duplicateGroups.has(normalizedMobile)) duplicateGroups.set(normalizedMobile, []);
+      duplicateGroups.get(normalizedMobile).push(donor);
+    }
+  });
+
   const appendDuplicateWarning = (item, donor) => {
     const normalizedMobile = String(donor.mobile || "").replace(/\D/g, "");
     if (/^\d{10}$/.test(normalizedMobile) && mobileCounts.get(normalizedMobile) > 1) {
@@ -440,6 +449,33 @@ async function loadAdminDashboard() {
       item.appendChild(warning);
     }
   };
+
+  const duplicateReviewArea = document.getElementById("duplicateReview");
+  if (duplicateReviewArea) {
+    duplicateReviewArea.textContent = "";
+    if (duplicateGroups.size === 0) {
+      duplicateReviewArea.textContent = "No repeated mobile numbers found.";
+    } else {
+      duplicateGroups.forEach((group, mobile) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const heading = document.createElement("h3");
+        heading.textContent = group.length + " records share a mobile number ending " + mobile.slice(-4);
+        card.appendChild(heading);
+        group.forEach(record => {
+          const detail = document.createElement("p");
+          const status = record.is_rejected ? "Rejected" : record.is_verified ? "Verified" : "Pending";
+          detail.textContent = (record.full_name || "Unnamed record") + " — " + (record.city || "City not set") + " — " + status;
+          card.appendChild(detail);
+        });
+        const note = document.createElement("p");
+        note.className = "notice";
+        note.textContent = "Possible duplicate only. Review records manually; no automatic action has been taken.";
+        card.appendChild(note);
+        duplicateReviewArea.appendChild(card);
+      });
+    }
+  }
 
   const pending = donors.filter(d => !d.is_verified && !d.is_rejected);
   const verified = donors.filter(d => d.is_verified && !d.is_rejected);
