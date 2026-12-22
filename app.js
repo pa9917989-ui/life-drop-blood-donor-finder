@@ -151,7 +151,7 @@ async function sendDonorSignInLink() {
   const message = document.getElementById("donorAuthMessage");
   const button = document.getElementById("sendDonorOtpButton");
 
-  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message.textContent = "Enter a valid email address first.";
     return;
   }
