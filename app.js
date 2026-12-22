@@ -332,6 +332,46 @@ async function registerDonor(event) {
 
 // LIFE DROP ADMIN DASHBOARD 2.0
 
+// Check the role of an already signed-in account without requiring a password.
+// This supports a real denial test for donor accounts authenticated by magic link.
+async function checkCurrentAccountAdminAccess() {
+  const message = document.getElementById("adminMessage");
+  const button = document.getElementById("checkCurrentAccountButton");
+  const dashboard = document.getElementById("adminDashboard");
+  if (button) button.disabled = true;
+  if (message) message.textContent = "Checking the current signed-in account...";
+
+  try {
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
+    if (sessionError) throw sessionError;
+
+    const session = sessionData && sessionData.session;
+    if (!session || !session.user) {
+      if (message) message.textContent = "No signed-in account found. Sign in with the separate donor email using its secure link in this same browser, then return here.";
+      return;
+    }
+
+    const { data: isAdmin, error: roleError } = await db.rpc("is_life_drop_admin");
+    if (roleError) throw roleError;
+
+    if (isAdmin === true) {
+      if (message) message.textContent = "This signed-in account is an authorized LIFE DROP administrator. The admin dashboard still requires Admin Login.";
+      return;
+    }
+
+    if (dashboard) dashboard.hidden = true;
+    const logoutRow = document.querySelector(".admin-logout-row");
+    if (logoutRow) logoutRow.hidden = true;
+    await db.auth.signOut();
+    if (message) message.textContent = "You are not an authorized admin. Access denied; donor records were not loaded.";
+  } catch (error) {
+    console.error("Current account role check failed:", error);
+    if (message) message.textContent = "Could not verify this account's permissions. No donor records were loaded. Please try again.";
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 async function adminLogin() {
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;

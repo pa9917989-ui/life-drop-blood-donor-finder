@@ -38,8 +38,9 @@
     <div><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" placeholder="Enter admin email"></div>
     <div><label for="adminPassword">Password</label><input id="adminPassword" type="password" placeholder="Enter password"></div>
     <button class="btn admin-login-btn" id="adminLoginButton" type="button" onclick="adminLogin()">Admin Login</button>
+    <button class="btn btn-outline" id="checkCurrentAccountButton" type="button" onclick="checkCurrentAccountAdminAccess()">Check Current Signed-in Account</button>
   </div>
-  <p id="adminMessage" class="notice"></p>
+  <p id="adminMessage" class="notice" aria-live="polite"></p>
 </section>
 <div id="adminDashboard" hidden>
   <div class="admin-overview-heading"><div><h2>Dashboard Overview</h2><p>Live counts from donor registrations.</p></div><button class="btn btn-outline" type="button" onclick="loadAdminDashboard()">↻ Refresh Dashboard</button></div>
