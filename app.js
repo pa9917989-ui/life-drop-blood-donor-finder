@@ -354,6 +354,22 @@ async function adminLogin() {
 
 // LOAD ADMIN DASHBOARD
 async function loadAdminDashboard() {
+  // Re-check the administrator role on every dashboard refresh before
+  // requesting any donor records. Supabase RLS remains the database guard.
+  const { data: authorizedAdmin, error: authorizationError } =
+    await db.rpc("is_life_drop_admin");
+
+  if (authorizationError || authorizedAdmin !== true) {
+    const dashboard = document.getElementById("adminDashboard");
+    const logoutRow = document.querySelector(".admin-logout-row");
+    if (dashboard) dashboard.hidden = true;
+    if (logoutRow) logoutRow.hidden = true;
+    await db.auth.signOut();
+    const message = document.getElementById("adminMessage");
+    if (message) message.textContent = "Administrator access could not be confirmed. Please sign in again.";
+    return;
+  }
+
   const pendingArea = document.getElementById("pendingDonors");
   const verifiedArea = document.getElementById("verifiedDonors");
   const rejectedArea = document.getElementById("rejectedDonors");
