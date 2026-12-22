@@ -110,22 +110,16 @@ function clearSearch(){
  document.getElementById("results").innerHTML = "<p class='notice'>Select a blood group or enter a city, then tap Search Donors.</p>";
 }
 
-// DONOR EMAIL OTP AUTHENTICATION (FREE SUPABASE EMAIL OTP)
+// DONOR EMAIL MAGIC-LINK AUTHENTICATION (DEFAULT SUPABASE EMAIL SERVICE)
 let donorOtpVerified = false;
 let verifiedDonorEmail = "";
-let donorOtpSentEmail = "";
 
 function clearDonorSignIn(messageText) {
   donorOtpVerified = false;
   verifiedDonorEmail = "";
-  donorOtpSentEmail = "";
   const emailInput = document.getElementById("donorEmail");
   const message = document.getElementById("donorAuthMessage");
-  const otpInput = document.getElementById("donorOtpCode");
-  const verifyButton = document.getElementById("verifyDonorOtpButton");
   if (emailInput) emailInput.readOnly = false;
-  if (otpInput) { otpInput.value = ""; otpInput.hidden = true; }
-  if (verifyButton) verifyButton.hidden = true;
   if (message && messageText) message.textContent = messageText;
 }
 
@@ -133,16 +127,11 @@ function setDonorSignedIn(user) {
   if (!user || !user.email || !document.getElementById("donorEmail")) return;
   donorOtpVerified = true;
   verifiedDonorEmail = user.email.toLowerCase();
-  donorOtpSentEmail = verifiedDonorEmail;
   const emailInput = document.getElementById("donorEmail");
   const message = document.getElementById("donorAuthMessage");
-  const otpInput = document.getElementById("donorOtpCode");
-  const verifyButton = document.getElementById("verifyDonorOtpButton");
   emailInput.value = verifiedDonorEmail;
   emailInput.readOnly = true;
-  if (otpInput) otpInput.hidden = true;
-  if (verifyButton) verifyButton.hidden = true;
-  if (message) message.textContent = "Email verified. You can now submit donor registration.";
+  if (message) message.textContent = "Email verified successfully. You can now submit donor registration.";
 }
 
 async function syncDonorSession(user) {
@@ -157,64 +146,33 @@ async function sendDonorSignInLink() {
   const email = document.getElementById("donorEmail").value.trim().toLowerCase();
   const message = document.getElementById("donorAuthMessage");
   const button = document.getElementById("sendDonorOtpButton");
-  const otpInput = document.getElementById("donorOtpCode");
-  const verifyButton = document.getElementById("verifyDonorOtpButton");
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
     message.textContent = "Enter a valid email address first.";
     return;
   }
 
   button.disabled = true;
-  message.textContent = "Sending 6-digit verification code...";
+  message.textContent = "Sending secure sign-in link...";
   try {
     const { error: signOutError } = await db.auth.signOut();
     if (signOutError) throw signOutError;
 
+    const redirectTo = window.location.href.split("?")[0].split("#")[0];
     const { error } = await db.auth.signInWithOtp({
       email,
-      options: { shouldCreateUser: true }
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: redirectTo
+      }
     });
     if (error) throw error;
 
     clearDonorSignIn();
-    donorOtpSentEmail = email;
-    if (otpInput) { otpInput.hidden = false; otpInput.value = ""; }
-    if (verifyButton) verifyButton.hidden = false;
-    message.textContent = "A 6-digit code was sent. Enter it below to verify your email.";
+    message.textContent = "A secure sign-in link has been sent. Open it in this same browser to verify your email.";
   } catch (error) {
-    console.error("Donor OTP send error:", error);
-    message.textContent = error.message || "Could not send the verification code. Please try again later.";
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function verifyDonorOtp() {
-  const email = document.getElementById("donorEmail").value.trim().toLowerCase();
-  const token = document.getElementById("donorOtpCode").value.trim();
-  const message = document.getElementById("donorAuthMessage");
-  const button = document.getElementById("verifyDonorOtpButton");
-
-  if (!donorOtpSentEmail || email !== donorOtpSentEmail) {
-    message.textContent = "Send a new code to this email address first.";
-    return;
-  }
-  if (!/^[0-9]{6}$/.test(token)) {
-    message.textContent = "Enter the 6-digit code from your email.";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "Verifying code...";
-  try {
-    const { data, error } = await db.auth.verifyOtp({ email, token, type: "email" });
-    if (error) throw error;
-    if (!data || !data.user) throw new Error("Email verification did not complete. Please request a new code.");
-    setDonorSignedIn(data.user);
-  } catch (error) {
-    console.error("Donor OTP verification error:", error);
-    message.textContent = error.message || "The code could not be verified. Please check it and try again.";
+    console.error("Donor sign-in link error:", error);
+    message.textContent = error.message || "Could not send the sign-in link. Please try again later.";
   } finally {
     button.disabled = false;
   }
@@ -252,7 +210,7 @@ db.auth.onAuthStateChange((event, session) => {
   }
 });
 
-// REGISTER DONOR - REQUIRES VERIFIED EMAIL OTP
+// REGISTER DONOR - REQUIRES VERIFIED EMAIL MAGIC LINK
 async function registerDonor(event) {
   event.preventDefault();
 
@@ -266,7 +224,7 @@ async function registerDonor(event) {
   }
 
   if (!donorOtpVerified || email !== verifiedDonorEmail) {
-    message.textContent = "Please verify your email using the 6-digit code before registering.";
+    message.textContent = "Please open the secure sign-in link sent to your email in this same browser before registering.";
     return;
   }
 
@@ -276,7 +234,7 @@ async function registerDonor(event) {
   try {
     const { data: userData, error: userError } = await db.auth.getUser();
     if (userError || !userData.user || userData.user.email.toLowerCase() !== verifiedDonorEmail) {
-      throw new Error("Your verified donor session has expired. Please verify your email again.");
+      throw new Error("Your verified donor session has expired. Please request a new sign-in link.");
     }
 
     const { data: adminStatus, error: adminCheckError } = await db.rpc("is_life_drop_admin");
@@ -323,7 +281,7 @@ async function registerDonor(event) {
     document.getElementById("donorEmail").readOnly = false;
     donorOtpVerified = false;
     verifiedDonorEmail = "";
-    message.textContent = "Registration submitted. Verify your email again if you want to register another donor record.";
+    message.textContent = "Registration submitted. Request a new sign-in link if you need to register another donor record.";
   } catch (error) {
     console.error("Registration error:", error);
     alert(error.message || "Registration failed. Please try again.");
