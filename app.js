@@ -1,0 +1,536 @@
+const SUPABASE_URL = "https://comoqqyrpfqyeofqtwdx.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_YWFChgUuJj8mR4YPCroEUA_T6NRtmFq";
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+
+// Restore an existing donor email-link session after returning from the email app.
+restoreDonorSession();
+
+// SEARCH VERIFIED AND PUBLICLY OPTED-IN DONORS
+async function searchDonors(){
+
+ const blood = document.getElementById("blood").value;
+ const city = document.getElementById("city").value.trim();
+ const results = document.getElementById("results");
+ const searchButton = document.getElementById("searchButton");
+
+ results.innerHTML = "<p class='notice'>Searching donors...</p>";
+ searchButton.disabled = true;
+ searchButton.textContent = "Searching...";
+
+ try {
+
+  let query = db
+   .from("donors")
+   .select("blood_group, city")
+   .eq("is_verified", true)
+   .eq("is_rejected", false)
+   .eq("public_search_consent", true);
+
+  if(blood){
+   query = query.eq("blood_group", blood);
+  }
+
+  if(city){
+   query = query.ilike("city", `%${city}%`);
+  }
+
+  const { data, error } = await query;
+
+  if(error) throw error;
+
+  if(data && data.length > 0){
+
+   results.innerHTML = "";
+   const summary = document.createElement("p");
+   summary.className = "notice";
+   summary.textContent = data.length + " verified donor record(s) found.";
+   results.appendChild(summary);
+
+data.forEach((d) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const blood = document.createElement("div");
+  blood.className = "blood";
+  blood.textContent = d.blood_group || "";
+  card.appendChild(blood);
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Verified Donor";
+  card.appendChild(heading);
+
+  const city = document.createElement("p");
+  city.textContent = "📍 " + (d.city || "");
+  card.appendChild(city);
+
+  results.appendChild(card);
+});
+
+  }else{
+
+   results.innerHTML =
+    "<p class='notice'>No verified donors found for this search.</p>";
+
+  }
+
+ } catch(error) {
+
+  console.error("Search error:", error);
+
+  results.textContent =
+   "Unable to search right now. Please check your connection and try again.";
+
+ } finally {
+  searchButton.disabled = false;
+  searchButton.textContent = "🔍 Search Donors";
+ }
+}
+
+
+// Clear public donor search
+function clearSearch(){
+ document.getElementById("blood").value = "";
+ document.getElementById("city").value = "";
+ document.getElementById("results").innerHTML = "<p class='notice'>Select a blood group or enter a city, then tap Search Donors.</p>";
+}
+
+// DONOR EMAIL MAGIC-LINK AUTHENTICATION
+let donorOtpVerified = false;
+let verifiedDonorEmail = "";
+
+function setDonorSignedIn(user) {
+  if (!user || !user.email) return;
+  donorOtpVerified = true;
+  verifiedDonorEmail = user.email.toLowerCase();
+  const emailInput = document.getElementById("donorEmail");
+  const message = document.getElementById("donorAuthMessage");
+  if (emailInput) {
+    emailInput.value = verifiedDonorEmail;
+    emailInput.readOnly = true;
+  }
+  if (message) {
+    message.textContent = "Email verified. You are signed in. You can now submit donor registration.";
+  }
+}
+
+async function sendDonorSignInLink() {
+  const email = document.getElementById("donorEmail").value.trim().toLowerCase();
+  const message = document.getElementById("donorAuthMessage");
+  const button = document.getElementById("sendDonorOtpButton");
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Enter a valid email address first.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Sending secure sign-in link...";
+
+  try {
+    const { error } = await db.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: window.location.origin + window.location.pathname + "#register"
+      }
+    });
+    if (error) throw error;
+
+    donorOtpVerified = false;
+    verifiedDonorEmail = "";
+    message.textContent = "Secure sign-in link sent. Open it from this device/browser. You will return to LIFE DROP automatically.";
+  } catch (error) {
+    console.error("Donor sign-in link error:", error);
+    message.textContent = error.message || "Could not send sign-in link. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function restoreDonorSession() {
+  try {
+    const { data, error } = await db.auth.getSession();
+    if (!error && data.session && data.session.user) {
+      setDonorSignedIn(data.session.user);
+    }
+  } catch (error) {
+    console.error("Could not restore donor session:", error);
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (session && session.user) {
+    setDonorSignedIn(session.user);
+  } else if (event === "SIGNED_OUT") {
+    donorOtpVerified = false;
+    verifiedDonorEmail = "";
+  }
+});
+
+// REGISTER DONOR - REQUIRES EMAIL OTP VERIFICATION
+async function registerDonor(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("donorEmail").value.trim().toLowerCase();
+  const message = document.getElementById("donorAuthMessage");
+  const button = event.submitter;
+
+  if (!donorOtpVerified || email !== verifiedDonorEmail) {
+    message.textContent = "Please verify your email with OTP before registering.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Registering...";
+
+  try {
+    const { data: userData, error: userError } = await db.auth.getUser();
+    if (userError || !userData.user || userData.user.email.toLowerCase() !== verifiedDonorEmail) {
+      throw new Error("Your verified donor session has expired. Please verify your email again.");
+    }
+
+    const donor = {
+      full_name: document.getElementById("name").value.trim(),
+      blood_group: document.getElementById("group").value,
+      city: document.getElementById("regcity").value.trim(),
+      mobile: document.getElementById("mobile").value.trim(),
+      email: verifiedDonorEmail,
+      auth_user_id: userData.user.id,
+      consent: document.getElementById("consent").checked,
+      public_search_consent: document.getElementById("publicSearchConsent").checked,
+      is_verified: false,
+      is_rejected: false
+    };
+
+    const { error } = await db.from("donors").insert([donor]);
+    if (error) throw error;
+
+    alert("Registration successful! Your details have been submitted for admin verification.");
+    document.getElementById("donorForm").reset();
+    document.getElementById("donorEmail").readOnly = false;
+    donorOtpVerified = false;
+    verifiedDonorEmail = "";
+    message.textContent = "Registration submitted. Verify your email again if you want to register another donor record.";
+  } catch (error) {
+    console.error("Registration error:", error);
+    alert(error.message || "Registration failed. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Register as Donor";
+  }
+}
+// LIFE DROP ADMIN SYSTEM
+
+// LIFE DROP ADMIN DASHBOARD 2.0
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  const dashboard = document.getElementById("adminDashboard");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  const loginButton = document.getElementById("adminLoginButton");
+  loginButton.disabled = true;
+  message.textContent = "Checking login...";
+
+  try {
+  const { error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    return;
+  }
+
+  const { data, error: adminError } =
+    await db.rpc("is_life_drop_admin");
+
+  if (adminError || data !== true) {
+    await db.auth.signOut();
+    message.textContent = "You are not an authorized admin.";
+    return;
+  }
+
+  message.textContent = "Admin login successful.";
+  dashboard.hidden = false;
+
+  await loadAdminDashboard();
+  } catch (error) {
+    console.error("Admin login error:", error);
+    message.textContent = "Login could not be completed. Check your connection and try again.";
+  } finally {
+    loginButton.disabled = false;
+  }
+}
+
+
+
+// LOAD ADMIN DASHBOARD
+async function loadAdminDashboard() {
+  const pendingArea = document.getElementById("pendingDonors");
+  const verifiedArea = document.getElementById("verifiedDonors");
+  const rejectedArea = document.getElementById("rejectedDonors");
+
+  pendingArea.textContent = "Loading...";
+  verifiedArea.textContent = "Loading...";
+  rejectedArea.textContent = "Loading...";
+
+  const { data, error } = await db
+    .from("donors")
+    .select("id, full_name, blood_group, city, mobile, consent, public_search_consent, is_verified, is_rejected, rejection_reason, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    pendingArea.textContent = "Could not load donor records.";
+    verifiedArea.textContent = "";
+    rejectedArea.textContent = "";
+    alert(error.message);
+    return;
+  }
+
+  const donors = data || [];
+
+  const pending = donors.filter(d => !d.is_verified && !d.is_rejected);
+  const verified = donors.filter(d => d.is_verified && !d.is_rejected);
+  const rejected = donors.filter(d => d.is_rejected);
+
+  document.getElementById("totalCount").textContent = donors.length;
+  document.getElementById("pendingCount").textContent = pending.length;
+  document.getElementById("verifiedCount").textContent = verified.length;
+  document.getElementById("rejectedCount").textContent = rejected.length;
+
+  pendingArea.innerHTML = "";
+  verifiedArea.innerHTML = "";
+  rejectedArea.innerHTML = "";
+
+  if (pending.length === 0) pendingArea.textContent = "No pending donors.";
+
+  pending.forEach(donor => {
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
+    const consentInfo = document.createElement("p");
+    consentInfo.className = "notice";
+    consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
+    item.appendChild(consentInfo);
+
+    if (donor.consent) {
+      const verifyButton = document.createElement("button");
+      verifyButton.className = "btn";
+      verifyButton.textContent = "Verify Donor";
+      verifyButton.onclick = () => verifyDonor(donor.id);
+      item.appendChild(verifyButton);
+    }
+
+    const rejectButton = document.createElement("button");
+    rejectButton.className = "btn btn-outline";
+    rejectButton.textContent = "Reject Donor";
+    rejectButton.onclick = () => rejectDonor(donor.id);
+    item.appendChild(rejectButton);
+
+    pendingArea.appendChild(item);
+  });
+
+  if (verified.length === 0) verifiedArea.textContent = "No verified donors.";
+
+  verified.forEach(donor => {
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
+    const consentInfo = document.createElement("p");
+    consentInfo.className = "notice";
+    consentInfo.textContent = "Public search consent: " + (donor.public_search_consent ? "Yes" : "No");
+    item.appendChild(consentInfo);
+
+    const unverifyButton = document.createElement("button");
+    unverifyButton.className = "btn btn-outline";
+    unverifyButton.textContent = "Move to Pending";
+    unverifyButton.onclick = () => moveDonorToPending(donor.id);
+    item.appendChild(unverifyButton);
+
+    if (donor.public_search_consent) {
+      const hideButton = document.createElement("button");
+      hideButton.className = "btn btn-outline";
+      hideButton.textContent = "Remove from Public Search";
+      hideButton.onclick = () => removeFromPublicSearch(donor.id);
+      item.appendChild(hideButton);
+    } else {
+      const hiddenNote = document.createElement("p");
+      hiddenNote.className = "notice";
+      hiddenNote.textContent = "Not listed in public search (consent not enabled).";
+      item.appendChild(hiddenNote);
+    }
+
+    verifiedArea.appendChild(item);
+  });
+
+  if (rejected.length === 0) rejectedArea.textContent = "No rejected donors.";
+
+  rejected.forEach(donor => {
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
+
+    const restoreButton = document.createElement("button");
+    restoreButton.className = "btn";
+    restoreButton.textContent = "Restore to Pending";
+    restoreButton.onclick = () => restoreRejectedDonor(donor.id);
+    item.appendChild(restoreButton);
+
+    rejectedArea.appendChild(item);
+  });
+}
+
+
+// VERIFY DONOR
+async function verifyDonor(id) {
+  const { data, error } = await db
+    .from("donors")
+    .update({
+      is_verified: true,
+      is_rejected: false,
+      rejection_reason: null
+    })
+    .eq("id", id)
+    .eq("is_verified", false)
+    .eq("is_rejected", false)
+    .eq("consent", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Verification failed.");
+    return;
+  }
+
+  alert("Donor verified successfully.");
+  await loadAdminDashboard();
+}
+
+// REMOVE A DONOR FROM PUBLIC SEARCH AFTER CONFIRMING THEIR REQUEST
+async function removeFromPublicSearch(id) {
+  if (!confirm("Confirm that this donor has requested to stop appearing in public search?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({ public_search_consent: false })
+    .eq("id", id)
+    .eq("public_search_consent", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not remove this donor from public search.");
+    return;
+  }
+
+  alert("Donor removed from public search. Their record remains in the admin dashboard.");
+  await loadAdminDashboard();
+}
+
+// REJECT DONOR
+async function rejectDonor(id) {
+  const reason = prompt("Enter reason for rejection:");
+
+  if (reason === null) return;
+
+  if (!reason.trim()) {
+    alert("Please enter a rejection reason.");
+    return;
+  }
+
+  const { data, error } = await db
+    .from("donors")
+    .update({
+      is_rejected: true,
+      is_verified: false,
+      rejection_reason: reason.trim()
+    })
+    .eq("id", id)
+    .eq("is_verified", false)
+    .eq("is_rejected", false)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Rejection failed.");
+    return;
+  }
+
+  alert("Donor rejected successfully.");
+  await loadAdminDashboard();
+}
+// MOVE A VERIFIED DONOR BACK TO PENDING
+async function moveDonorToPending(id) {
+  if (!confirm("Move this verified donor back to pending status?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({ is_verified: false })
+    .eq("id", id)
+    .eq("is_verified", true)
+    .eq("is_rejected", false)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not update donor status.");
+    return;
+  }
+
+  alert("Donor moved to pending successfully.");
+  await loadAdminDashboard();
+}
+
+// RESTORE A REJECTED DONOR TO PENDING
+async function restoreRejectedDonor(id) {
+  if (!confirm("Restore this rejected donor to pending review?")) return;
+
+  const { data, error } = await db
+    .from("donors")
+    .update({
+      is_rejected: false,
+      is_verified: false,
+      rejection_reason: null
+    })
+    .eq("id", id)
+    .eq("is_rejected", true)
+    .select("id");
+
+  if (error || !data || data.length === 0) {
+    alert("Could not restore donor.");
+    return;
+  }
+
+  alert("Donor restored to pending successfully.");
+  await loadAdminDashboard();
+}
+
+// ADMIN LOGOUT
+async function adminLogout() {
+  await db.auth.signOut();
+
+  document.getElementById("adminDashboard").hidden = true;
+
+  document.getElementById("pendingDonors").innerHTML = "";
+  document.getElementById("verifiedDonors").innerHTML = "";
+document.getElementById("rejectedDonors").innerHTML = "";
+
+  document.getElementById("totalCount").textContent = "0";
+  document.getElementById("pendingCount").textContent = "0";
+  document.getElementById("verifiedCount").textContent = "0";
+document.getElementById("rejectedCount").textContent = "0";
+
+  document.getElementById("adminEmail").value = "";
+  document.getElementById("adminPassword").value = "";
+
+  document.getElementById("adminMessage").textContent = "Logged out.";
+}
