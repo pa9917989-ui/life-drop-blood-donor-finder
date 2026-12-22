@@ -125,6 +125,10 @@ function clearDonorSignIn(messageText) {
 
 function setDonorSignedIn(user) {
   if (!user || !user.email || !document.getElementById("donorEmail")) return;
+  if (!user.email_confirmed_at && !user.confirmed_at) {
+    clearDonorSignIn("Your email is not verified yet. Please open the secure sign-in link sent to your email in this same browser.");
+    return;
+  }
   donorOtpVerified = true;
   verifiedDonorEmail = user.email.toLowerCase();
   const emailInput = document.getElementById("donorEmail");
@@ -235,6 +239,9 @@ async function registerDonor(event) {
     const { data: userData, error: userError } = await db.auth.getUser();
     if (userError || !userData.user || userData.user.email.toLowerCase() !== verifiedDonorEmail) {
       throw new Error("Your verified donor session has expired. Please request a new sign-in link.");
+    }
+    if (!userData.user.email_confirmed_at && !userData.user.confirmed_at) {
+      throw new Error("Your email is not verified. Please open the secure sign-in link before registering.");
     }
 
     const { data: adminStatus, error: adminCheckError } = await db.rpc("is_life_drop_admin");
