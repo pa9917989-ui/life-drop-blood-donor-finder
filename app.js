@@ -398,7 +398,7 @@ function setupAdminDonorTools(prefix, areaId) {
     const term = search.value.trim().toLocaleLowerCase();
     const group = blood.value;
     const filtered = cards.filter(card => {
-      const matchesText = !term || card.textContent.toLocaleLowerCase().includes(term);
+      const matchesText = !term || (card.dataset.searchText || "").includes(term);
       const matchesBlood = !group || card.dataset.bloodGroup === group;
       return matchesText && matchesBlood;
     });
@@ -542,6 +542,7 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
     const consentInfo = document.createElement("p");
     consentInfo.className = "notice";
@@ -572,6 +573,7 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
     const consentInfo = document.createElement("p");
     consentInfo.className = "notice";
@@ -607,6 +609,7 @@ async function loadAdminDashboard() {
     const item = document.createElement("div");
     item.className = "card";
     item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
     appendDuplicateWarning(item, donor);
 
