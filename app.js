@@ -596,33 +596,38 @@ async function restoreRejectedDonor(id) {
 // ADMIN LOGOUT
 async function adminLogout() {
   const dashboard = document.getElementById("adminDashboard");
-  if (!dashboard || dashboard.hidden) return;
+  const logoutRow = document.querySelector(".admin-logout-row");
+  const message = document.getElementById("adminMessage");
 
-  const { data: isAdmin, error: adminCheckError } = await db.rpc("is_life_drop_admin");
-  if (adminCheckError || isAdmin !== true) {
-    dashboard.hidden = true;
-    const logoutRow = document.querySelector(".admin-logout-row");
-    if (logoutRow) logoutRow.hidden = true;
-    document.getElementById("adminMessage").textContent = "Admin session is no longer authorized. Please sign in again.";
+  // Logging out must always clear the browser session. Do not let an
+  // authorization-check/network error leave an admin session active.
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+  } catch (error) {
+    console.error("Admin sign-out error:", error);
+    if (message) message.textContent = "The session could not be cleared. Please check your connection and try again.";
     return;
   }
 
-  await db.auth.signOut();
-  dashboard.hidden = true;
-  const logoutRow = document.querySelector(".admin-logout-row");
+  if (dashboard) dashboard.hidden = true;
   if (logoutRow) logoutRow.hidden = true;
 
-  document.getElementById("pendingDonors").innerHTML = "";
-  document.getElementById("verifiedDonors").innerHTML = "";
-document.getElementById("rejectedDonors").innerHTML = "";
+  const pendingArea = document.getElementById("pendingDonors");
+  const verifiedArea = document.getElementById("verifiedDonors");
+  const rejectedArea = document.getElementById("rejectedDonors");
+  if (pendingArea) pendingArea.textContent = "";
+  if (verifiedArea) verifiedArea.textContent = "";
+  if (rejectedArea) rejectedArea.textContent = "";
 
-  document.getElementById("totalCount").textContent = "0";
-  document.getElementById("pendingCount").textContent = "0";
-  document.getElementById("verifiedCount").textContent = "0";
-document.getElementById("rejectedCount").textContent = "0";
+  ["totalCount", "pendingCount", "verifiedCount", "rejectedCount"].forEach(id => {
+    const counter = document.getElementById(id);
+    if (counter) counter.textContent = "0";
+  });
 
-  document.getElementById("adminEmail").value = "";
-  document.getElementById("adminPassword").value = "";
-
-  document.getElementById("adminMessage").textContent = "Logged out.";
+  const emailInput = document.getElementById("adminEmail");
+  const passwordInput = document.getElementById("adminPassword");
+  if (emailInput) emailInput.value = "";
+  if (passwordInput) passwordInput.value = "";
+  if (message) message.textContent = "Logged out. Your administrator session has been cleared.";
 }
