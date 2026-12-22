@@ -393,3 +393,47 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 @media(max-width:650px){.register-header{position:relative;padding:12px 4%}.register-header nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 2px 8px;scrollbar-width:none}.register-header nav::-webkit-scrollbar{display:none}.register-header nav a{flex:0 0 auto;font-size:10px}
 .register-hero{grid-template-columns:1fr;padding:30px 5% 18px;text-align:center;gap:0}.register-hero-copy{margin:auto}.register-hero h1{font-size:45px;letter-spacing:-1.8px;margin:15px 0 10px}.register-hero-copy>p{font-size:13px;line-height:1.6;margin:0 auto}.register-hero-points{justify-content:center;font-size:10px;gap:8px 11px;margin:16px 0}.register-hero-art{margin:8px auto 0;width:100%;max-width:440px}.register-hero-art img{max-height:250px}.register-art-note{right:0;bottom:3%;font-size:11px;padding:8px 11px}
 .register-form-section{padding:45px 4% 40px}.register-section-heading{margin-bottom:23px}.register-layout{grid-template-columns:1fr;gap:13px}.register-side-card{padding:19px;border-radius:16px}.register-side-heart{width:45px;height:45px;font-size:24px}.register-side-card h3{font-size:21px;margin:12px 0 5px}.register-side-card>p{margin:0}.register-side-rule{margin:14px 0}.register-side-item{margin:11px 0}.register-side-card .register-privacy{margin-top:14px}.register-panel{padding:17px;border-radius:16px}.register-email-card{padding:14px}.register-fields{grid-template-columns:1fr;gap:12px}.register-consent{padding:10px;font-size:10px}.register-safety{margin-top:14px}}
+
+/* Register page — closer match to the approved registration mockup */
+.register-reference-layout{background:#fff8fa}
+.register-reference-layout .register-header{background:#c9143b;color:#fff;box-shadow:0 5px 18px #7e0b251f;border:0}
+.register-reference-layout .register-header .brand,.register-reference-layout .register-header .brand span{color:#fff}
+.register-reference-layout .register-brand-icon{background:#fff;color:#c9143b}
+.register-reference-layout .register-header nav a{color:#fff;font-size:12px}
+.register-reference-layout .register-header nav a.active{border-bottom:2px solid #fff;padding-bottom:7px}
+.register-reference-main{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:1400px;margin:0 auto;padding:38px 5%;background:linear-gradient(120deg,#fff0f3,#fff9fa)}
+.register-reference-art{position:relative;min-width:0;min-height:610px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 12px}
+.register-reference-copy{text-align:center;position:relative;z-index:1}
+.register-reference-eyebrow{display:inline-block;color:#b30e35;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.register-reference-copy h1{font-size:clamp(36px,4.2vw,56px);line-height:1.06;letter-spacing:-1.8px;margin:15px 0 9px;color:#291821}
+.register-reference-copy h1 span{color:#d7193f}
+.register-reference-copy p{font-size:14px;color:#756570;margin:0}
+.register-reference-art>img{display:block;width:100%;max-width:620px;height:auto;max-height:390px;object-fit:contain;margin:5px auto 0;filter:drop-shadow(0 15px 25px #a50e3218)}
+.register-handwritten{position:absolute;right:4%;top:24%;z-index:2;color:#a70e32;font-family:cursive;font-style:italic;font-size:clamp(20px,2.3vw,30px);line-height:1.05;text-align:center;transform:rotate(-9deg)}
+.register-handwritten strong{font-size:1.08em}
+.register-art-footer{display:flex;align-items:center;gap:12px;color:#a80f32;font-size:11px;font-weight:900;letter-spacing:2px;margin-top:-2px}
+.register-art-footer span{font-size:17px}
+.register-reference-form-wrap{width:100%;max-width:570px;margin:0 auto}
+.register-reference-form-head{text-align:center;margin-bottom:17px}
+.register-form-heart{display:inline-grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#ffe2e9;color:#d7193f;font-size:23px}
+.register-reference-form-head h2{font-size:30px;letter-spacing:-.8px;color:#2b1b24;margin:10px 0 5px}
+.register-reference-form-head p{font-size:12px;color:#867780;margin:0}
+.register-reference-panel{max-width:none;padding:24px 25px;border-radius:20px;border:1px solid #f0d9e0;box-shadow:0 16px 42px #79112a14;background:#fff}
+.register-reference-panel label{font-size:12px;color:#46333d;margin-bottom:6px}
+.register-reference-email{padding:14px;margin-bottom:14px;border-radius:13px;background:#fff6f8;border:1px solid #f3e0e6}
+.register-reference-email input,.register-reference-fields input,.register-reference-fields select{width:100%;min-height:44px;padding:11px 12px;border:1px solid #e8d7dd;border-radius:8px;background:#fff;font-size:12px}
+.register-reference-email input:focus,.register-reference-fields input:focus,.register-reference-fields select:focus{outline:0;border-color:#d7193f;box-shadow:0 0 0 3px #d7193f13}
+.register-reference-email-btn{width:100%;margin:9px 0 0;min-height:40px;padding:10px 12px;border-radius:8px;font-size:11px}
+.register-reference-email .notice{font-size:10px;margin:8px 0 0;line-height:1.45}
+.register-reference-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 13px}
+.register-reference-fields>div{min-width:0}
+.register-reference-consent{display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;padding:10px;border:1px solid #f0e2e7;border-radius:9px;background:#fffafb;color:#5d4b54;font-size:10px;line-height:1.5;font-weight:400}
+.register-reference-consent input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#d7193f}
+.register-reference-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:47px;margin:16px 0 0;border-radius:9px;font-size:13px}
+.register-reference-panel .form-note{text-align:center;font-size:9px;line-height:1.5;margin:9px 0 0}
+.register-reference-promise{text-align:center;color:#b20e34;font-family:cursive;font-size:17px;font-weight:700;margin:15px 0 0}
+.register-reference-safety{max-width:1200px;margin:20px auto 25px}
+@media(max-width:850px){.register-reference-main{padding:28px 4%;gap:18px}.register-reference-art{min-height:520px}.register-reference-art>img{max-height:330px}.register-reference-panel{padding:19px}.register-reference-form-head h2{font-size:26px}}
+@media(max-width:650px){.register-reference-layout .register-header{position:relative;padding:12px 4%;gap:10px}.register-reference-layout .register-header nav{width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 2px 8px;scrollbar-width:none}.register-reference-layout .register-header nav::-webkit-scrollbar{display:none}.register-reference-layout .register-header nav a{flex:0 0 auto;font-size:10px}
+.register-reference-main{grid-template-columns:1fr;padding:24px 4% 30px;gap:16px}.register-reference-art{min-height:0;padding:8px 4px 0}.register-reference-copy h1{font-size:39px;margin:12px 0 7px}.register-reference-copy p{font-size:12px}.register-reference-art>img{max-height:245px;max-width:440px}.register-handwritten{right:0;top:26%;font-size:18px}.register-art-footer{font-size:9px;margin-top:-2px}.register-reference-form-wrap{max-width:500px}.register-reference-form-head{margin-bottom:12px}.register-form-heart{width:36px;height:36px;font-size:19px}.register-reference-form-head h2{font-size:25px;margin:7px 0 4px}.register-reference-panel{padding:16px;border-radius:15px}.register-reference-fields{grid-template-columns:1fr 1fr;gap:10px}.register-reference-fields input,.register-reference-fields select{min-height:42px;padding:9px;font-size:11px}.register-reference-email{padding:11px}.register-reference-consent{font-size:9px;padding:8px}.register-reference-promise{font-size:15px}.register-reference-safety{margin:12px 4% 20px}}
+@media(max-width:380px){.register-reference-fields{grid-template-columns:1fr}.register-handwritten{font-size:15px}}
