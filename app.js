@@ -338,6 +338,8 @@ async function adminLogin() {
 
   message.textContent = "Admin login successful.";
   dashboard.hidden = false;
+  const logoutRow = document.querySelector(".admin-logout-row");
+  if (logoutRow) logoutRow.hidden = false;
 
   await loadAdminDashboard();
   } catch (error) {
@@ -524,6 +526,8 @@ async function rejectDonor(id) {
     return;
   }
 
+  if (!confirm("Reject this donor registration? The record will remain in the admin dashboard and can be restored later.")) return;
+
   const { data, error } = await db
     .from("donors")
     .update({
@@ -591,9 +595,22 @@ async function restoreRejectedDonor(id) {
 
 // ADMIN LOGOUT
 async function adminLogout() {
-  await db.auth.signOut();
+  const dashboard = document.getElementById("adminDashboard");
+  if (!dashboard || dashboard.hidden) return;
 
-  document.getElementById("adminDashboard").hidden = true;
+  const { data: isAdmin, error: adminCheckError } = await db.rpc("is_life_drop_admin");
+  if (adminCheckError || isAdmin !== true) {
+    dashboard.hidden = true;
+    const logoutRow = document.querySelector(".admin-logout-row");
+    if (logoutRow) logoutRow.hidden = true;
+    document.getElementById("adminMessage").textContent = "Admin session is no longer authorized. Please sign in again.";
+    return;
+  }
+
+  await db.auth.signOut();
+  dashboard.hidden = true;
+  const logoutRow = document.querySelector(".admin-logout-row");
+  if (logoutRow) logoutRow.hidden = true;
 
   document.getElementById("pendingDonors").innerHTML = "";
   document.getElementById("verifiedDonors").innerHTML = "";
