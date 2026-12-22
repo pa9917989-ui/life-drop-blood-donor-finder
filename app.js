@@ -34,12 +34,10 @@ async function searchDonors(){
 
  try {
 
+  // Public searches use the restricted view, never the private donors table.
   let query = db
-   .from("donors")
-   .select("blood_group, city")
-   .eq("is_verified", true)
-   .eq("is_rejected", false)
-   .eq("public_search_consent", true);
+   .from("public_donor_search")
+   .select("blood_group, city");
 
   if(blood){
    query = query.eq("blood_group", blood);
