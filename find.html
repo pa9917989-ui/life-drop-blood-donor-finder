@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Blood Donors | LIFE DROP</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">❤️ LIFE <span>DROP</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="find.html">Find Donors</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="faq.html">FAQ</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+<main>
+<section id="find">
+  <div class="section-head">
+    <h2>Find Blood Donors</h2>
+    <p>Choose a blood group and city to search verified, opted-in donors.</p>
+  </div>
+
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <label for="blood">Select Blood Group</label>
+        <select id="blood">
+          <option value="">All Blood Groups</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="city">Enter City</label>
+        <input id="city" placeholder="Example: Bengaluru">
+      </div>
+    </div>
+
+    <button class="btn search-btn" id="searchButton" type="button" onclick="searchDonors()">🔍 Search Donors</button>
+    <button class="btn btn-outline" type="button" onclick="clearSearch()">Clear Search</button>
+
+    <div class="cards" id="results">
+      <p class="notice">Select a blood group or enter a city, then tap Search Donors.</p>
+    </div>
+  </div>
+
+  <div class="safety-notice" role="note" aria-label="Important blood safety notice">
+    <strong>⚠️ Important blood safety notice</strong>
+    <p>LIFE DROP is a college project and does not confirm real-time donor availability, medical eligibility or blood compatibility. A listing is not a guarantee that a donor can donate.</p>
+    <p><strong>For an urgent blood requirement, contact an authorized blood bank or hospital directly.</strong> Do not delay medical care while using this project.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>❤️ LIFE DROP</strong>
+  <p>Every Drop Saves a Life</p>
+  <p>College Project | 2026</p>
+  <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
