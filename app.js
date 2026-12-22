@@ -420,10 +420,10 @@ function setupAdminDonorTools(prefix, areaId) {
     empty.hidden = filtered.length !== 0;
     empty.textContent = cards.length ? "No donors match these filters." : "No donor records in this section.";
   };
-  search.addEventListener("input", () => { page = 1; render(); });
-  blood.addEventListener("change", () => { page = 1; render(); });
-  prev.addEventListener("click", () => { page = Math.max(1, page - 1); render(); });
-  next.addEventListener("click", () => { page += 1; render(); });
+  search.oninput = () => { page = 1; render(); };
+  blood.onchange = () => { page = 1; render(); };
+  prev.onclick = () => { page = Math.max(1, page - 1); render(); };
+  next.onclick = () => { page += 1; render(); };
   render();
 }
 
