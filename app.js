@@ -2,6 +2,10 @@ const SUPABASE_URL = "https://comoqqyrpfqyeofqtwdx.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_YWFChgUuJj8mR4YPCroEUA_T6NRtmFq";
 
+// Remember whether this page was opened from a Supabase email-link callback.
+// Supabase PKCE links must be completed in the same browser that requested them.
+const DONOR_AUTH_CALLBACK_PRESENT = new URLSearchParams(window.location.search).has("code");
+
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
@@ -183,13 +187,25 @@ async function sendDonorSignInLink() {
 }
 
 async function restoreDonorSession() {
+  const message = document.getElementById("donorAuthMessage");
   try {
     const { data, error } = await db.auth.getSession();
-    if (!error && data.session && data.session.user) {
+    if (error) throw error;
+
+    if (data.session && data.session.user) {
       await syncDonorSession(data.session.user);
+      return;
+    }
+
+    if (DONOR_AUTH_CALLBACK_PRESENT && message) {
+      message.textContent = "The email link opened, but verification could not be completed in this browser. Please return to the same browser where you requested the link, open Register there, and use a fresh link after the email limit resets. Do not share the email link with anyone.";
     }
   } catch (error) {
     console.error("Could not restore donor session:", error);
+    if (message) {
+      const detail = error && error.message ? error.message : "Unknown session error";
+      message.textContent = "Email verification could not be completed: " + detail + ". Please open the link in the same browser where you requested it.";
+    }
   }
 }
 
