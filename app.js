@@ -49,7 +49,10 @@ async function searchDonors(){
    query = query.ilike("city", `%${city}%`);
   }
 
-  const { data, error } = await query;
+  // Keep public search responses lightweight and bounded.
+  const { data, error } = await query
+   .order("city", { ascending: true })
+   .limit(100);
 
   if(error) throw error;
 
@@ -58,7 +61,7 @@ async function searchDonors(){
    results.innerHTML = "";
    const summary = document.createElement("p");
    summary.className = "notice";
-   summary.textContent = data.length + " verified donor record(s) found.";
+   summary.textContent = data.length + " verified donor record(s) shown (maximum 100 per search).";
    results.appendChild(summary);
 
 data.forEach((d) => {
