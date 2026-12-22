@@ -320,3 +320,40 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 .v3-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 3.3%!important;background:#350b1b!important;text-align:left!important}.v3-footer .footer-brand{font-size:17px}.v3-footer>span{font-size:11px;color:#f4dce3}.v3-footer .footer-links{margin:0;gap:15px}.v3-footer .footer-links a{font-size:11px}.v3-footer .footer-meta{margin:0!important}.v3-footer .footer-disclaimer{width:100%;margin:0!important;text-align:center;font-size:9px!important}
 @media(max-width:900px){.v3-hero{padding:30px 4%;min-height:330px}.v3-feature-grid{grid-template-columns:1fr 1fr}.v3-idea{grid-column:1/-1}.v3-idea-layout{grid-template-columns:1.2fr .8fr}.v3-process{grid-template-columns:1fr 1fr 1fr;gap:18px}.v3-process-intro{grid-column:1/-1;text-align:center}.v3-arrow{display:none}.v3-step{min-height:145px}}
 @media(max-width:600px){.home-page header{padding:10px 4%;gap:8px}.home-page .brand{font-size:19px}.home-page nav{gap:7px 12px}.home-page nav a{font-size:10px}.v3-hero{grid-template-columns:1fr;padding:28px 5% 12px;text-align:center;gap:0}.v3-hero-copy{padding:0}.v3-pill{font-size:10px}.v3-hero h1{font-size:43px;letter-spacing:-1.7px;margin:15px 0 10px}.v3-hero-copy>p{font-size:13px;line-height:1.5}.v3-actions{justify-content:center;gap:8px;margin-top:15px}.v3-btn{font-size:11px;padding:11px 13px}.v3-trust{font-size:10px;margin-top:12px}.v3-hero-visual{margin:0 auto;width:100%;max-width:410px}.v3-hero-visual img{max-height:255px}.v3-handwritten{right:0;top:8%;font-size:17px}.v3-ribbon{grid-template-columns:1fr 1fr;padding:12px 5%;gap:7px}.v3-ribbon strong{font-size:17px}.v3-ribbon span{font-size:11px}.v3-ribbon>b{font-size:12px;padding:7px}.v3-ribbon-scene{display:none}.v3-feature-grid{grid-template-columns:1fr;padding:12px 4%;gap:10px}.v3-feature{min-height:0;padding:16px;border-radius:16px}.v3-idea{grid-column:auto}.v3-idea-layout{grid-template-columns:1fr .75fr}.v3-idea-layout img{max-height:180px}.v3-feature h2{font-size:23px}.v3-types>p,.v3-kindness>p{font-size:12px}.v3-blood-grid span{min-height:43px}.v3-kindness{min-height:250px}.v3-process{grid-template-columns:1fr;margin:0 4% 10px;padding:17px 14px;gap:17px}.v3-process-intro{grid-column:auto}.v3-step{min-height:0;padding:19px 15px 14px}.v3-step p{font-size:12px}.v3-cta{grid-template-columns:auto 1fr;margin:0 4% 10px;padding:16px;gap:10px}.v3-cta-icon{font-size:32px}.v3-cta h2{font-size:18px}.v3-cta p{font-size:11px}.v3-cta-actions{grid-column:1/-1}.v3-cta-actions>div{gap:7px}.v3-cta-actions a{flex:1;text-align:center}.v3-safety{margin:0 4% 10px;padding:12px;font-size:10px}.v3-footer{justify-content:center;text-align:center!important;padding:18px 4%!important}.v3-footer .footer-links{justify-content:center;width:100%}.v3-footer>span{font-size:10px}}
+
+
+/* LIFE DROP — Find Blood Donors page */
+.find-page{background:#fff;color:#2a1d25}
+.find-hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:25px;min-height:410px;padding:34px 5%;background:radial-gradient(ellipse at 72% 45%,#ffe0e8 0,#fff2f5 43%,#fff 78%);overflow:hidden}
+.find-hero-copy{padding:18px 0 18px 3%;max-width:560px}
+.find-kicker{display:inline-block;color:#a70e32;background:#fff0f3;border:1px solid #f3d5de;border-radius:30px;padding:9px 14px;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.find-hero h1{font-size:clamp(42px,5vw,66px);line-height:1.02;letter-spacing:-2.5px;margin:20px 0 14px;color:#241820}
+.find-hero h1 span{color:#d7193f}
+.find-hero-copy>p{font-size:15px;line-height:1.8;color:#756770;max-width:480px}
+.find-hero-button{display:inline-flex;margin-top:13px;padding:14px 22px;border-radius:28px;background:#d7193f;color:#fff;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 9px 22px #d7193f30}
+.find-trust{margin-top:19px;color:#8b7881;font-size:11px;font-weight:700}
+.find-hero-art{min-width:0;display:flex;justify-content:center;align-items:center}
+.find-hero-art img{display:block;width:100%;max-width:720px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 22px #8f102b12)}
+.find-page #find{padding-top:58px;background:linear-gradient(180deg,#fff,#fffafb)}
+.find-section-head{margin-bottom:30px}
+.find-section-head .find-kicker{margin-bottom:13px}
+.find-section-head h2{font-size:clamp(27px,3vw,36px);letter-spacing:-1px}
+.find-page .panel{border:1px solid #f2dfe5;border-radius:22px;box-shadow:0 15px 42px #65152a12;padding:30px}
+.find-page .panel label{color:#46343d}
+.find-page .panel input,.find-page .panel select{border:1px solid #ead6dd;background:#fffafb;min-height:50px}
+.find-page .panel input:focus,.find-page .panel select:focus{border-color:#d7193f;box-shadow:0 0 0 3px #d7193f14}
+.find-page .search-btn{border-radius:11px;min-height:49px}
+.find-page .btn-outline{border-radius:11px}
+.find-page .cards .card{border-radius:16px;border-color:#f1dfe5}
+@media(max-width:700px){
+ .find-hero{grid-template-columns:1fr;padding:30px 5% 20px;gap:8px;text-align:center;min-height:0}
+ .find-hero-copy{padding:10px 0 0;margin:auto}
+ .find-hero h1{font-size:44px;letter-spacing:-1.7px;margin:15px 0 10px}
+ .find-hero-copy>p{font-size:13px;line-height:1.6;margin:0 auto}
+ .find-hero-button{margin-top:14px}
+ .find-trust{font-size:10px;margin-top:12px}
+ .find-hero-art{margin:0 auto;width:100%;max-width:520px}
+ .find-hero-art img{width:100%}
+ .find-page #find{padding-top:42px}
+ .find-page .panel{padding:18px;border-radius:17px}
+}
