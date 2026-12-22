@@ -3,7 +3,14 @@ const SUPABASE_URL = "https://comoqqyrpfqyeofqtwdx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_YWFChgUuJj8mR4YPCroEUA_T6NRtmFq";
 
 const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    flowType: "pkce",
+    detectSessionInUrl: true,
+    persistSession: true,
+    autoRefreshToken: true
+  }
+});
 
 
 // Restore an existing donor email-link session after returning from the email app.
@@ -133,19 +140,9 @@ async function syncDonorSession(user) {
     return;
   }
 
-  // Never treat an administrator session as donor email verification.
-  try {
-    const { data, error } = await db.rpc("is_life_drop_admin");
-    if (error) throw error;
-    if (data === true) {
-      clearDonorSignIn("Administrator account detected. Please use a separate donor email to register.");
-      return;
-    }
-    setDonorSignedIn(user);
-  } catch (error) {
-    console.error("Could not confirm donor session type:", error);
-    clearDonorSignIn("Could not confirm this account. Please sign in with your donor email again.");
-  }
+  // A valid Supabase session confirms the email link. Keep the admin-role
+  // check at submission time so an RPC delay/error cannot block the callback.
+  setDonorSignedIn(user);
 }
 
 async function sendDonorSignInLink() {
