@@ -381,6 +381,52 @@ async function adminLogin() {
 
 
 
+// ADMIN DONOR SEARCH, BLOOD-GROUP FILTER AND PAGINATION
+function setupAdminDonorTools(prefix, areaId) {
+  const area = document.getElementById(areaId);
+  const search = document.getElementById(prefix + "Search");
+  const blood = document.getElementById(prefix + "Blood");
+  const prev = document.getElementById(prefix + "Prev");
+  const next = document.getElementById(prefix + "Next");
+  const info = document.getElementById(prefix + "PageInfo");
+  if (!area || !search || !blood || !prev || !next || !info) return;
+
+  let page = 1;
+  const pageSize = 6;
+  const render = () => {
+    const cards = Array.from(area.querySelectorAll(".card"));
+    const term = search.value.trim().toLocaleLowerCase();
+    const group = blood.value;
+    const filtered = cards.filter(card => {
+      const matchesText = !term || (card.dataset.searchText || "").includes(term);
+      const matchesBlood = !group || card.dataset.bloodGroup === group;
+      return matchesText && matchesBlood;
+    });
+    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+    page = Math.min(page, pageCount);
+    cards.forEach(card => { card.hidden = true; });
+    filtered.slice((page - 1) * pageSize, page * pageSize).forEach(card => { card.hidden = false; });
+    info.textContent = filtered.length
+      ? "Showing " + ((page - 1) * pageSize + 1) + "–" + Math.min(page * pageSize, filtered.length) + " of " + filtered.length
+      : "0 results";
+    prev.disabled = page <= 1;
+    next.disabled = page >= pageCount;
+    let empty = area.querySelector(".admin-filter-empty");
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.className = "notice admin-filter-empty";
+      area.appendChild(empty);
+    }
+    empty.hidden = filtered.length !== 0;
+    empty.textContent = cards.length ? "No donors match these filters." : "No donor records in this section.";
+  };
+  search.oninput = () => { page = 1; render(); };
+  blood.onchange = () => { page = 1; render(); };
+  prev.onclick = () => { page = Math.max(1, page - 1); render(); };
+  next.onclick = () => { page += 1; render(); };
+  render();
+}
+
 // LOAD ADMIN DASHBOARD
 async function loadAdminDashboard() {
   // Re-check the administrator role on every dashboard refresh before
@@ -495,6 +541,8 @@ async function loadAdminDashboard() {
   pending.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
+    item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
     const consentInfo = document.createElement("p");
     consentInfo.className = "notice";
@@ -524,6 +572,8 @@ async function loadAdminDashboard() {
   verified.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
+    item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
     const consentInfo = document.createElement("p");
     consentInfo.className = "notice";
@@ -558,6 +608,8 @@ async function loadAdminDashboard() {
   rejected.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
+    item.dataset.bloodGroup = donor.blood_group || "";
+    item.dataset.searchText = ((donor.full_name || "") + " " + (donor.city || "")).toLocaleLowerCase();
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | Reason: " + (donor.rejection_reason || "Not specified");
     appendDuplicateWarning(item, donor);
 
@@ -569,6 +621,10 @@ async function loadAdminDashboard() {
 
     rejectedArea.appendChild(item);
   });
+
+  setupAdminDonorTools("pending", "pendingDonors");
+  setupAdminDonorTools("verified", "verifiedDonors");
+  setupAdminDonorTools("rejected", "rejectedDonors");
 }
 
 
