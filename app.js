@@ -198,10 +198,10 @@ async function restoreDonorSession() {
 
 db.auth.onAuthStateChange((event, session) => {
   if (session && session.user) {
-    syncDonorSession(session.user);
+    // Run the role check after the auth callback returns to avoid holding the auth lock.
+    setTimeout(() => syncDonorSession(session.user), 0);
   } else if (event === "SIGNED_OUT") {
-    donorOtpVerified = false;
-    verifiedDonorEmail = "";
+    clearDonorSignIn("You are signed out. Sign in with your donor email to continue.");
   }
 });
 
