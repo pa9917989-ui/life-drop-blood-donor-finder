@@ -357,3 +357,39 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
  .find-page #find{padding-top:42px}
  .find-page .panel{padding:18px;border-radius:17px}
 }
+
+/* LIFE DROP — donor registration page */
+.register-page{background:#fff;color:#2b1d25;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.register-header{min-height:72px;padding:12px 5%;background:#fff;border-bottom:1px solid #f4e5e9;box-shadow:0 5px 20px #4a14200a}
+.register-header .brand{display:flex;align-items:center;gap:5px;font-size:21px;white-space:nowrap}
+.register-brand-icon{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#fff0f3;color:#d7193f;font-size:18px}
+.register-header nav{gap:18px}.register-header nav a{font-size:12px;white-space:nowrap}.register-header nav a.active{color:#d7193f}
+.register-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;min-height:420px;padding:42px 7%;background:radial-gradient(ellipse at 72% 45%,#ffe0e8 0,#fff2f5 43%,#fff 78%);overflow:hidden}
+.register-hero-copy{max-width:570px}.register-kicker{display:inline-block;padding:9px 14px;border-radius:30px;background:#fff0f3;border:1px solid #f3d5de;color:#a70e32;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.register-hero h1{font-size:clamp(43px,5.2vw,68px);line-height:1.01;letter-spacing:-2.7px;margin:20px 0 15px;color:#261820}.register-hero h1 span,.register-section-heading h2 span{color:#d7193f}
+.register-hero-copy>p{max-width:500px;color:#756770;font-size:15px;line-height:1.8}
+.register-hero-points{display:flex;flex-wrap:wrap;gap:9px 15px;margin:22px 0;color:#6e5862;font-size:11px;font-weight:800}
+.register-scroll-btn{display:inline-flex;align-items:center;gap:12px;margin-top:3px;padding:13px 20px;border-radius:28px;background:#d7193f;color:#fff;text-decoration:none;font-size:12px;font-weight:900;box-shadow:0 8px 20px #d7193f30}
+.register-hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}.register-hero-art img{display:block;width:100%;max-width:560px;max-height:370px;object-fit:contain;filter:drop-shadow(0 15px 24px #8f102b12)}
+.register-art-note{position:absolute;right:0;bottom:7%;padding:12px 17px;border:1px solid #f5dce3;border-radius:14px;background:#fff;color:#8d1736;font-family:cursive;font-style:italic;font-size:14px;line-height:1.35;transform:rotate(-5deg);box-shadow:0 9px 25px #6f173015}
+.register-form-section{padding:66px 7% 58px;background:linear-gradient(180deg,#fff,#fff8fa)}
+.register-section-heading{text-align:center;margin:0 auto 32px}.register-section-heading h2{font-size:clamp(29px,3.4vw,40px);letter-spacing:-1.2px;margin:12px 0 8px}.register-section-heading p{font-size:13px;color:#81727b;line-height:1.6;margin:0}
+.register-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:20px;max-width:1120px;margin:0 auto;align-items:stretch}
+.register-side-card{padding:28px 25px;border-radius:20px;background:linear-gradient(155deg,#a80e32,#d7193f 68%,#ec5571);color:#fff;box-shadow:0 15px 35px #b80e3425}
+.register-side-heart{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#ffffff20;font-size:31px}.register-side-card h3{font-size:25px;margin:19px 0 8px}.register-side-card>p{font-size:12px;line-height:1.75;color:#ffe5eb}
+.register-side-rule{height:1px;background:#ffffff40;margin:22px 0}.register-side-item{display:flex;align-items:center;gap:12px;margin:18px 0}.register-side-item>b{display:grid;place-items:center;flex:0 0 34px;height:34px;border:1px solid #ffffff80;border-radius:50%;font-size:11px}.register-side-item span{display:flex;flex-direction:column;gap:4px}.register-side-item strong{font-size:12px}.register-side-item small{font-size:10px;color:#ffe1e8}
+.register-side-card .register-privacy{margin-top:24px;padding:12px;border:1px solid #ffffff55;border-radius:11px;background:#ffffff12;font-size:10px}
+.register-panel{max-width:none;padding:27px;border-radius:20px;border:1px solid #f0dce3;box-shadow:0 15px 42px #65152a10}
+.register-form-title{display:flex;align-items:center;gap:12px;margin:0 0 15px}.register-form-title>span{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#ffe7ed;color:#c41439;font-size:12px;font-weight:900}.register-form-title h3{font-size:16px;margin:0 0 4px;color:#34232c}.register-form-title p{font-size:11px;color:#897982;margin:0}
+.register-email-card{padding:17px;background:#fff8fa;border:1px solid #f2e1e6;border-radius:14px;box-shadow:none;margin-bottom:22px}.register-email-card label,.register-fields label{color:#4a3540}
+.register-email-card input,.register-fields input,.register-fields select{min-height:48px;background:#fffafb;border:1px solid #ead6dd;border-radius:10px;font-size:13px}
+.register-email-card input:focus,.register-fields input:focus,.register-fields select:focus{border-color:#d7193f;box-shadow:0 0 0 3px #d7193f14}
+.register-submit{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:10px;min-height:45px;padding:12px 19px;font-size:12px}.register-email-card .register-submit{margin-top:12px}.register-email-card .notice{margin:10px 0 0;font-size:10px}
+.register-fields{gap:15px}.register-fields>div{min-width:0}.register-consent-title{margin:25px 0 12px}
+.register-consent{margin:12px 0 0;padding:12px;border:1px solid #f0e2e7;border-radius:11px;background:#fffafb;display:flex;gap:10px;align-items:flex-start;color:#594750;font-size:11px;line-height:1.6}
+.register-consent input{width:17px;height:17px;margin:1px 0 0;flex:0 0 17px;accent-color:#d7193f}
+.register-final-submit{width:100%;margin:20px 0 0;min-height:49px;font-size:13px}.register-panel .form-note{font-size:10px;line-height:1.6;text-align:center;margin:12px 0 0}.register-safety{max-width:1120px;margin:20px auto 0}
+@media(max-width:800px){.register-header{flex-direction:column;gap:10px}.register-header nav{gap:12px}.register-hero{padding:35px 5%;min-height:0}.register-layout{grid-template-columns:.8fr 1.2fr}.register-side-card{padding:22px 18px}.register-panel{padding:20px}}
+@media(max-width:650px){.register-header{position:relative;padding:12px 4%}.register-header nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 2px 8px;scrollbar-width:none}.register-header nav::-webkit-scrollbar{display:none}.register-header nav a{flex:0 0 auto;font-size:10px}
+.register-hero{grid-template-columns:1fr;padding:30px 5% 18px;text-align:center;gap:0}.register-hero-copy{margin:auto}.register-hero h1{font-size:45px;letter-spacing:-1.8px;margin:15px 0 10px}.register-hero-copy>p{font-size:13px;line-height:1.6;margin:0 auto}.register-hero-points{justify-content:center;font-size:10px;gap:8px 11px;margin:16px 0}.register-hero-art{margin:8px auto 0;width:100%;max-width:440px}.register-hero-art img{max-height:250px}.register-art-note{right:0;bottom:3%;font-size:11px;padding:8px 11px}
+.register-form-section{padding:45px 4% 40px}.register-section-heading{margin-bottom:23px}.register-layout{grid-template-columns:1fr;gap:13px}.register-side-card{padding:19px;border-radius:16px}.register-side-heart{width:45px;height:45px;font-size:24px}.register-side-card h3{font-size:21px;margin:12px 0 5px}.register-side-card>p{margin:0}.register-side-rule{margin:14px 0}.register-side-item{margin:11px 0}.register-side-card .register-privacy{margin-top:14px}.register-panel{padding:17px;border-radius:16px}.register-email-card{padding:14px}.register-fields{grid-template-columns:1fr;gap:12px}.register-consent{padding:10px;font-size:10px}.register-safety{margin-top:14px}}
