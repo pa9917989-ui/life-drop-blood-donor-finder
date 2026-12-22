@@ -183,3 +183,80 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
 .home-page footer .footer-disclaimer{color:#ad9ca4;font-size:10px}
 @media(max-width:900px){.home-page header{align-items:center}.home-page nav{gap:14px}.home-hero{padding:60px 6%;min-height:490px}.home-impact{padding:30px 6%;grid-template-columns:repeat(3,1fr)}.impact-intro{grid-column:1/-1;text-align:center}.blood-types-section,.home-steps{padding:60px 6%}.blood-type-grid{grid-template-columns:repeat(4,1fr)}.home-why{padding:60px 7%;gap:5%}.home-cta{margin-left:6%;margin-right:6%}}
 @media(max-width:700px){.home-page header{padding:13px 4%;gap:10px}.home-page nav{gap:7px 13px}.home-page nav a{font-size:11px}.home-hero{grid-template-columns:1fr;padding:48px 6% 35px;text-align:center;gap:8px}.home-hero h1{font-size:46px;letter-spacing:-1.8px}.hero-lead{font-size:14px;margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-trust{font-size:10px}.hero-art{min-height:315px}.drop-halo{width:230px;height:230px}.drop-shape{width:125px;height:150px}.drop-shape span{font-size:39px;margin-top:32px}.orbit-one{width:285px;height:135px}.orbit-two{width:260px;height:185px}.art-caption{bottom:0}.note-left{left:0;top:22%}.note-right{right:0;bottom:22%}.home-impact{grid-template-columns:repeat(3,1fr);gap:7px;padding:25px 5%}.impact-intro{grid-column:1/-1;margin-bottom:7px}.impact-intro h2{font-size:22px}.impact-stat{padding:8px 5px}.impact-stat strong{font-size:24px}.impact-stat span{font-size:9px;line-height:1.4}.blood-types-section,.home-steps{padding:52px 5%}.home-section-heading h2{font-size:28px}.blood-type-grid{grid-template-columns:repeat(4,1fr);gap:8px}.blood-type-card{padding:14px 4px}.blood-type-card span{font-size:22px}.home-why{grid-template-columns:1fr;padding:48px 7%;gap:25px}.why-visual{min-height:230px;max-width:300px;width:100%;margin:auto}.why-heart{font-size:90px}.why-copy h2{font-size:34px}.home-step-grid{grid-template-columns:1fr;gap:12px}.home-step-card{padding:22px}.home-cta{margin:5px 5% 35px;padding:25px 21px;grid-template-columns:auto 1fr;gap:14px}.cta-symbol{width:47px;height:47px;font-size:24px}.home-cta h2{font-size:21px}.cta-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.cta-light-btn,.cta-outline-btn{flex:1;font-size:11px}.home-safety{margin:0 5% 35px;padding:15px}.footer-links{gap:13px}}
+
+
+/* Premium polish pass: clear hierarchy, accessible motion, and reliable drop artwork */
+.home-page{font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.05px}
+.home-page header{min-height:72px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 8px 28px #4a14200a}
+.home-page .brand{font-size:21px}
+.home-page nav a{font-size:12px;color:#554650;transition:color .2s}
+.home-page nav a:hover,.home-page nav a.active{color:#c9143b}
+.home-hero{min-height:610px;padding-top:86px;padding-bottom:86px;background:radial-gradient(ellipse at 78% 48%,#ffdce5 0,#fff0f4 25%,#fff 67%);isolation:isolate}
+.home-hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-190px;top:-235px;background:#fce5eb;z-index:-1}
+.home-hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:-160px;bottom:-180px;border:1px solid #f5dce3;z-index:-1}
+.hero-eyebrow{padding:10px 14px;border:1px solid #f4d5de;border-radius:40px;background:#fff9fa;box-shadow:0 5px 18px #a90e3209}
+.home-hero h1{font-weight:850;line-height:1.02;letter-spacing:-3.4px}
+.hero-lead{font-size:15px;max-width:510px}
+.home-primary-btn{min-height:49px;padding:15px 23px;border-radius:12px;box-shadow:0 12px 24px #c9143b35}
+.home-secondary-btn{min-height:49px;padding:14px 22px;border-radius:12px}
+.hero-art{min-height:420px}
+.drop-halo{width:330px;height:330px;background:radial-gradient(circle,#fff 0 43%,#ffedf1 44% 62%,#ffdce5 63% 100%);box-shadow:0 28px 75px #a90e321b, inset 0 0 0 1px #fff}
+.drop-shape{width:166px;height:190px;clip-path:none;border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;transform:rotate(45deg);box-shadow:inset -12px -10px 22px #8f102b35,inset 9px 8px 18px #ff9caf55,0 20px 30px #a80f3235;filter:none;position:relative}
+.drop-shape:before{content:"";position:absolute;width:35px;height:72px;left:29px;top:19px;border-radius:50%;background:linear-gradient(180deg,#ffffff75,#ffffff00);transform:rotate(-12deg)}
+.drop-shape span{position:relative;transform:rotate(-45deg);display:block;margin:0;text-shadow:0 2px 12px #8e092a55}
+.art-orbit{border-color:#e8aebe88}
+.orbit-one{width:410px;height:190px}.orbit-two{width:365px;height:270px}
+.floating-note{border:1px solid #f7e4e9;box-shadow:0 12px 28px #6f17301a;padding:11px 16px}
+.note-left{left:-4px}.note-right{right:-3px}
+.home-impact{padding-top:42px;padding-bottom:42px;background:linear-gradient(180deg,#fff,#fffafb)}
+.impact-stat{min-height:72px}
+.impact-stat strong{font-size:32px}
+.blood-types-section{padding-top:88px;padding-bottom:85px}
+.blood-type-card{position:relative;overflow:hidden;min-height:108px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.blood-type-card:before{content:"";position:absolute;top:-34px;right:-30px;width:75px;height:75px;border-radius:50%;background:#fff0f3}
+.blood-type-card span,.blood-type-card small{position:relative}
+.blood-type-card span{font-size:27px}
+.home-why{position:relative;overflow:hidden}
+.home-why:after{content:"";position:absolute;right:-90px;top:-110px;width:260px;height:260px;border:1px solid #f2d3dc;border-radius:50%;pointer-events:none}
+.why-visual{background:radial-gradient(circle,#fff 0 30%,#ffe5eb 31% 56%,#fff0f3 57% 70%,transparent 71%)}
+.why-heart{font-size:105px;text-shadow:0 14px 28px #b50f3530}
+.home-step-card{min-height:235px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.home-step-card:hover{transform:translateY(-5px);border-color:#e9bdc9;box-shadow:0 16px 35px #4a142014}
+.step-number{font-size:34px;color:#f3e4e9}
+.step-icon{width:53px;height:53px;border-radius:16px}
+.home-cta{position:relative;overflow:hidden}
+.home-cta:after{content:"♥";position:absolute;right:25%;top:-65px;font-size:210px;color:#ffffff0b;pointer-events:none}
+.home-safety{box-shadow:0 8px 24px #7b4d0c0a}
+.home-page footer{position:relative}
+.footer-links a:hover{color:#ff9bae}
+@media(max-width:900px){
+ .home-hero{min-height:520px}
+ .drop-halo{width:285px;height:285px}
+ .drop-shape{width:145px;height:166px}
+ .home-step-card{min-height:220px}
+}
+@media(max-width:700px){
+ .home-page header{position:relative}
+ .home-page nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 2px 8px;scrollbar-width:none}
+ .home-page nav::-webkit-scrollbar{display:none}
+ .home-page nav a{flex:0 0 auto;padding:7px 2px}
+ .home-page nav a.active{border-bottom-width:2px}
+ .home-hero{min-height:auto;padding:48px 6% 32px}
+ .home-hero h1{font-size:clamp(42px,12vw,54px);letter-spacing:-2.2px}
+ .hero-art{min-height:300px;margin-top:8px}
+ .drop-halo{width:235px;height:235px}
+ .drop-shape{width:119px;height:138px}
+ .drop-shape:before{width:27px;height:52px;left:21px;top:14px}
+ .drop-shape span{font-size:38px}
+ .orbit-one{width:285px;height:140px}.orbit-two{width:265px;height:195px}
+ .art-spark{font-size:22px}
+ .floating-note{font-size:10px;padding:8px 11px}
+ .home-impact{padding-top:28px;padding-bottom:28px}
+ .blood-types-section{padding-top:58px;padding-bottom:58px}
+ .blood-type-card{min-height:88px}
+ .home-step-card{min-height:0}
+ .home-cta:after{right:-15px;top:-35px;font-size:150px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page *, .home-page *:before, .home-page *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
