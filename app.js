@@ -227,7 +227,12 @@ async function registerDonor(event) {
 
   const email = document.getElementById("donorEmail").value.trim().toLowerCase();
   const message = document.getElementById("donorAuthMessage");
-  const button = event.submitter;
+  const button = event.submitter || document.querySelector("#donorForm button[type=\"submit\"]");
+
+  if (!button) {
+    message.textContent = "The registration form could not be submitted. Please refresh the page and try again.";
+    return;
+  }
 
   if (!donorOtpVerified || email !== verifiedDonorEmail) {
     message.textContent = "Please verify your email using the secure sign-in link before registering.";
