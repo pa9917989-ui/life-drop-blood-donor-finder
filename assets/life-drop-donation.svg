@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="t d">
+<title id="t">Care and voluntary donation</title><desc id="d">A blood donation bag and heart symbol representing kindness and responsible donation.</desc>
+<defs><linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b84"/><stop offset="1" stop-color="#b90d35"/></linearGradient><linearGradient id="bg2"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffe2e9"/></linearGradient></defs>
+<rect x="12" y="12" width="496" height="336" rx="36" fill="url(#bg2)"/>
+<circle cx="260" cy="170" r="118" fill="#fff" opacity=".75"/>
+<path d="M205 65h110v28H205z" rx="8" fill="#d7dce7"/><path d="M220 92h80v150c0 22-18 40-40 40s-40-18-40-40Z" fill="url(#bag)" stroke="#a50e32" stroke-width="5"/>
+<path d="M237 113h46v95h-46z" fill="#fff" opacity=".17"/><path d="M260 132c-20-28-53-2-34 22l34 33 34-33c19-24-14-50-34-22Z" fill="#fff"/>
+<path d="M260 282v29c0 15 13 27 28 27h28" fill="none" stroke="#d7193f" stroke-width="8" stroke-linecap="round"/>
+<path d="M102 245c42-37 82-40 124-9 20 15 31 30 54 32-35 35-85 43-132 20-20-10-35-25-46-43Z" fill="#f2b49f"/>
+<path d="M418 245c-42-37-82-40-124-9-20 15-31 30-54 32 35 35 85 43 132 20 20-10 35-25 46-43Z" fill="#e99d8b"/>
+<path d="M95 245c45-29 84-22 126 8M425 245c-45-29-84-22-126 8" fill="none" stroke="#d98778" stroke-width="5" stroke-linecap="round"/>
+<path d="M390 88c-24-32-74-2-46 31l46 43 46-43c28-33-22-63-46-31Z" fill="#e51d49"/>
+<path d="M105 90c-14-19-44-2-28 18l28 26 28-26c16-20-14-37-28-18Z" fill="#f08ba1"/>
+<circle cx="390" cy="88" r="60" fill="none" stroke="#f5b8c5" stroke-width="4" opacity=".5"/>
+</svg>
