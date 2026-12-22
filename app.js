@@ -571,6 +571,7 @@ async function loadAdminDashboard() {
   verified.forEach(donor => {
     const item = document.createElement("div");
     item.className = "card";
+    item.dataset.bloodGroup = donor.blood_group || "";
     item.textContent = donor.full_name + " | " + donor.blood_group + " | " + donor.city + " | " + donor.mobile;
     const consentInfo = document.createElement("p");
     consentInfo.className = "notice";
