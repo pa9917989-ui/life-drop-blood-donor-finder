@@ -3,140 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff1f4">
-<title>Become a Donor | LIFE DROP</title>
-<link rel="stylesheet" href="styles.css?v=20261222-register1">
+<meta name="theme-color" content="#c9143b">
+<title>Donor Registration | LIFE DROP</title>
+<link rel="stylesheet" href="styles.css?v=20261222-register2">
 </head>
-<body class="register-page">
+<body class="register-page register-reference-layout">
 <header class="register-header">
   <a class="brand" href="index.html"><span class="register-brand-icon">♥</span> LIFE <span>DROP</span></a>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="find.html">Find Donors</a>
-    <a class="active" href="register.html">Register</a>
-    <a href="about.html">About</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="faq.html">FAQ</a>
-    <a href="admin.html">Admin</a>
+    <a href="index.html">Home</a><a href="find.html">Find Donors</a><a class="active" href="register.html">Register</a>
+    <a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="faq.html">FAQ</a><a href="admin.html">Admin</a>
   </nav>
 </header>
-
 <main>
-  <section class="register-hero">
-    <div class="register-hero-copy">
-      <span class="register-kicker">♥ BE THE REASON SOMEONE SMILES</span>
-      <h1>Be a Hero.<br><span>Donate Blood.</span><br>Save Lives.</h1>
-      <p>Your kindness can bring hope to someone in need. Register your interest as a voluntary blood donor with LIFE DROP.</p>
-      <div class="register-hero-points">
-        <span>♥ Voluntary donation</span>
-        <span>✓ Admin reviewed</span>
-        <span>🔒 Private details</span>
+  <section class="register-reference-main">
+    <div class="register-reference-art">
+      <div class="register-reference-copy">
+        <span class="register-reference-eyebrow">❤️ BE A HERO · DONATE BLOOD</span>
+        <h1>Donate Blood.<br><span>Save Lives.</span></h1>
+        <p>A small act of kindness can bring hope to someone who needs it.</p>
       </div>
-      <a class="register-scroll-btn" href="#register">Start Registration <span>↓</span></a>
-    </div>
-    <div class="register-hero-art">
-      <img src="assets/life-drop-donation.svg?v=20261222-register1" alt="Blood donation bag and heart held with care">
-      <div class="register-art-note">A little kindness<br><strong>can mean everything.</strong></div>
-    </div>
-  </section>
-
-  <section id="register" class="register-form-section">
-    <div class="register-section-heading">
-      <span class="register-kicker">YOUR KINDNESS MATTERS</span>
-      <h2>Donor <span>Registration</span></h2>
-      <p>Complete the steps below to register your interest in donating blood.</p>
+      <img src="assets/life-drop-hero.svg?v=20261222-register2" alt="A glowing blood drop with a heart, held safely by caring hands">
+      <div class="register-handwritten">Be a Hero<br><strong>Save a Life!</strong></div>
+      <div class="register-art-footer"><span>♥</span> EVERY DROP COUNTS <span>♥</span></div>
     </div>
 
-    <div class="register-layout">
-      <aside class="register-side-card">
-        <div class="register-side-heart">♥</div>
-        <h3>Every drop counts.</h3>
-        <p>Join a community built around compassion, care and voluntary blood donation.</p>
-        <div class="register-side-rule"></div>
-        <div class="register-side-item"><b>01</b><span><strong>Sign in securely</strong><small>Confirm your email address.</small></span></div>
-        <div class="register-side-item"><b>02</b><span><strong>Share your details</strong><small>Enter your donor information.</small></span></div>
-        <div class="register-side-item"><b>03</b><span><strong>Admin review</strong><small>Your registration is reviewed before listing.</small></span></div>
-        <p class="register-privacy">🔒 Your name and mobile number are not shown in public donor search.</p>
-      </aside>
-
-      <div class="panel register-panel">
+    <div class="register-reference-form-wrap">
+      <div class="register-reference-form-head">
+        <span class="register-form-heart">♥</span>
+        <h2>Donor Registration</h2>
+        <p>Become a part of something meaningful.</p>
+      </div>
+      <div class="panel register-reference-panel">
         <form id="donorForm" onsubmit="registerDonor(event)">
-          <div class="register-form-title">
-            <span>01</span>
-            <div><h3>Secure Email Sign-in</h3><p>Verify your email before submitting your registration.</p></div>
-          </div>
-
-          <div class="card register-email-card">
+          <div class="register-reference-email">
             <label for="donorEmail">Email Address</label>
             <input id="donorEmail" type="email" autocomplete="email" placeholder="Enter your email address">
-            <button class="btn register-submit" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send Secure Sign-in Link</button>
-            <p id="donorAuthMessage" class="notice">Enter your email and open the secure sign-in link sent by Supabase. You will return here automatically.</p>
+            <button class="btn register-reference-email-btn" id="sendDonorOtpButton" type="button" onclick="sendDonorSignInLink()">Send Secure Sign-in Link</button>
+            <p id="donorAuthMessage" class="notice">Enter your email and open the secure sign-in link sent to you. You will return here automatically.</p>
           </div>
-
-          <div class="register-form-title register-details-title">
-            <span>02</span>
-            <div><h3>Your Donor Details</h3><p>Please enter accurate information.</p></div>
+          <div class="register-reference-fields">
+            <div><label for="name">Full Name</label><input id="name" required placeholder="Enter your full name" autocomplete="name"></div>
+            <div><label for="mobile">Mobile Number</label><input id="mobile" required type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></div>
+            <div><label for="group">Blood Group</label><select id="group" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+            <div><label for="regcity">City</label><input id="regcity" required placeholder="Enter your city" autocomplete="address-level2"></div>
           </div>
-
-          <div class="grid register-fields">
-            <div>
-              <label for="name">Full Name</label>
-              <input id="name" required placeholder="Enter your full name" autocomplete="name">
-            </div>
-            <div>
-              <label for="group">Blood Group</label>
-              <select id="group" required>
-                <option value="">Select blood group</option>
-                <option>A+</option><option>A-</option>
-                <option>B+</option><option>B-</option>
-                <option>O+</option><option>O-</option>
-                <option>AB+</option><option>AB-</option>
-              </select>
-            </div>
-            <div>
-              <label for="regcity">City</label>
-              <input id="regcity" required placeholder="Enter your city" autocomplete="address-level2">
-            </div>
-            <div>
-              <label for="mobile">Mobile Number</label>
-              <input id="mobile" required type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
-            </div>
-          </div>
-
-          <div class="register-form-title register-consent-title">
-            <span>03</span>
-            <div><h3>Your Consent</h3><p>Please read and choose your preferences.</p></div>
-          </div>
-
-          <label class="consent-row register-consent">
-            <input type="checkbox" id="consent" required>
-            <span>I agree to register as a voluntary blood donor. I understand that my registration details will be stored in the LIFE DROP project database.</span>
-          </label>
-
-          <label class="consent-row register-consent register-public-consent">
-            <input type="checkbox" id="publicSearchConsent">
-            <span>I separately agree to let my blood group and city appear in public donor searches after verification. My name and mobile number must not be displayed publicly.</span>
-          </label>
-
-          <button class="btn register-submit register-final-submit" type="submit">Register as Donor <span>→</span></button>
-          <p class="form-note">Your registration is subject to administrator review. Public listings require your separate consent and verification.</p>
+          <label class="consent-row register-reference-consent"><input type="checkbox" id="consent" required><span>I agree to register as a voluntary blood donor and understand my details will be stored securely in the LIFE DROP project database.</span></label>
+          <label class="consent-row register-reference-consent"><input type="checkbox" id="publicSearchConsent"><span>I separately agree to show my blood group and city in public donor searches after verification. My name and mobile number will not be shown publicly.</span></label>
+          <button class="btn register-reference-submit" type="submit">Register Now <span>→</span></button>
+          <p class="form-note">Your registration will be reviewed by an authorized administrator before any public listing.</p>
         </form>
       </div>
-    </div>
-    <div class="safety-notice register-safety">
-      <strong>Important safety information</strong>
-      <p>LIFE DROP is a college project and does not confirm real-time donor availability, medical eligibility or blood compatibility. For an urgent blood requirement, contact an authorized blood bank or hospital directly. Do not delay medical care while using this project.</p>
+      <div class="register-reference-promise">❤️ Your kindness can save a life.</div>
     </div>
   </section>
+  <div class="safety-notice register-reference-safety"><strong>Important safety information</strong><p>LIFE DROP is a college project and does not confirm real-time donor availability, medical eligibility or blood compatibility. For an urgent blood requirement, contact an authorized blood bank or hospital directly. Do not delay medical care while using this project.</p></div>
 </main>
-
-<footer>
-  <strong>❤️ LIFE DROP</strong>
-  <p>Every Drop Saves a Life</p>
-  <p>College Project | 2026</p>
-  <p>Educational demonstration only. Not a real blood donation or emergency service.</p>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+<footer><strong>❤️ LIFE DROP</strong><p>Every Drop Saves a Life</p><p>College Project | 2026</p><p>Educational demonstration only. Not a real blood donation or emergency service.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
 </body>
 </html>
