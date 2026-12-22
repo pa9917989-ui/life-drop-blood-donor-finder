@@ -103,3 +103,83 @@ footer p{font-size:13px;color:#d8c5cc;line-height:1.7}
  .panel{padding:20px}
  .section-head h2{font-size:25px}
 }
+
+/* LIFE DROP home page visual identity */
+.home-page{background:#fff;color:#29212a}
+.home-page header{padding:13px 6%;border-bottom:1px solid #f5e7eb}
+.home-page .brand{display:flex;align-items:center;gap:5px;letter-spacing:-.7px}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:3px;border-radius:10px;background:#fff0f3;color:#cf163d;font-size:18px}
+.home-page nav a{padding:9px 0;white-space:nowrap}
+.home-page nav a.active{color:var(--red);border-bottom:2px solid var(--red)}
+.home-hero{position:relative;overflow:hidden;min-height:555px;padding:75px 8%;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px;background:radial-gradient(circle at 78% 45%,#ffe1e8 0,#fff4f6 27%,#fff 65%)}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.hero-eyebrow,.section-kicker{display:inline-flex;align-items:center;gap:9px;color:#a90e32;font-size:11px;font-weight:900;letter-spacing:1.8px}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#d7193f;box-shadow:0 0 0 5px #fce0e7}
+.home-hero h1{font-size:clamp(43px,5.7vw,72px);line-height:1.04;letter-spacing:-2.8px;margin:23px 0 18px;color:#2a1c25}
+.home-hero h1 span,.home-section-heading h2 span,.impact-intro h2 span,.why-copy h2 span,.home-cta h2 span{color:#d7193f}
+.hero-lead{max-width:540px;color:#716873;font-size:16px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.home-primary-btn,.home-secondary-btn,.cta-light-btn,.cta-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.home-primary-btn{background:#c9143b;color:white;box-shadow:0 10px 22px #c9143b30}
+.home-secondary-btn{background:#fff;color:#b71034;border:1px solid #efcbd4}
+.home-primary-btn:hover,.home-secondary-btn:hover,.cta-light-btn:hover,.cta-outline-btn:hover{transform:translateY(-2px)}
+.hero-trust{margin-top:28px;color:#847781;font-size:12px}.hero-trust span{color:#d7193f;margin-right:5px}
+.hero-art{position:relative;min-height:390px;display:grid;place-items:center}
+.drop-halo{width:min(310px,70vw);height:min(310px,70vw);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 43%,#ffe8ed 44% 62%,#ffdae3 63% 100%);box-shadow:0 25px 65px #b90e3420;position:relative;z-index:1}
+.drop-shape{width:160px;height:190px;background:linear-gradient(145deg,#f34b6b,#c20f37 70%);border-radius:55% 55% 58% 58% / 68% 68% 38% 38%;transform:rotate(0deg);clip-path:path("M 80 0 C 62 32 0 91 0 130 C 0 176 35 190 80 190 C 125 190 160 176 160 130 C 160 91 98 32 80 0 Z");display:grid;place-items:center;filter:drop-shadow(0 16px 15px #9b0a2c40)}
+.drop-shape span{color:#fff;font-size:48px;margin-top:42px;text-shadow:0 2px 10px #9d0d30}
+.art-orbit{position:absolute;border:1px solid #eeb8c5;border-radius:50%;transform:rotate(-24deg)}
+.orbit-one{width:390px;height:180px}.orbit-two{width:350px;height:250px;transform:rotate(48deg);border-color:#f4cbd4}
+.art-spark{position:absolute;color:#d7193f;font-size:27px}.spark-one{top:55px;right:18%}.spark-two{bottom:88px;left:12%;font-size:34px}
+.art-caption{position:absolute;bottom:0;display:flex;flex-direction:column;gap:5px;text-align:center;color:#9b1737;font-size:10px;letter-spacing:1.5px;font-weight:900}
+.art-caption span{color:#847781;font-size:12px;letter-spacing:0;font-weight:500}
+.floating-note{position:absolute;z-index:2;padding:10px 14px;border-radius:30px;background:#fff;box-shadow:0 8px 25px #6f173018;color:#9c1738;font-size:11px;font-weight:800}
+.note-left{left:0;top:26%}.note-right{right:0;bottom:24%}
+.home-impact{padding:35px 8%;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:20px;align-items:center;background:#fff;border-top:1px solid #f6e9ed;border-bottom:1px solid #f6e9ed}
+.impact-intro h2{font-size:24px;line-height:1.2;margin:9px 0 0;letter-spacing:-.7px}
+.impact-stat{padding:9px 15px;border-left:1px solid #f0dce2}
+.impact-stat strong{display:block;font-size:29px;color:#d7193f;line-height:1.2}.impact-stat span{font-size:11px;color:#817580}
+.blood-types-section,.home-steps{padding:75px 8%;background:#fff}
+.home-section-heading{text-align:center;max-width:650px;margin:0 auto 35px}
+.home-section-heading h2{font-size:clamp(27px,3.5vw,39px);letter-spacing:-1.2px;margin:12px 0}
+.home-section-heading p{color:#817580;font-size:14px;line-height:1.75;margin:0}
+.blood-type-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.blood-type-card{padding:19px 8px;text-align:center;border:1px solid #f1dfe5;border-radius:14px;background:linear-gradient(180deg,#fff,#fff8fa);transition:transform .2s,box-shadow .2s}
+.blood-type-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #a90e3212}
+.blood-type-card span{display:block;color:#c9143b;font-size:25px;font-weight:900}
+.blood-type-card small{display:block;margin-top:6px;color:#93848d;font-size:10px}
+.blood-types-note{text-align:center;color:#988b93;font-size:11px;margin-top:18px}
+.home-why{padding:75px 10%;display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;align-items:center;background:#fff5f7}
+.why-visual{min-height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#ffe1e8 0 35%,#ffedf1 36% 65%,transparent 66%);border-radius:50%}
+.why-heart{font-size:115px;color:#d7193f;text-shadow:0 14px 28px #b50f3530;z-index:1}
+.why-orbit{position:absolute;width:85%;height:65%;border:1px dashed #e9aebb;border-radius:50%;transform:rotate(-28deg)}
+.why-label{position:absolute;bottom:23px;font-size:10px;letter-spacing:2px;color:#a50e31;font-weight:900}
+.why-copy h2{font-size:clamp(30px,3.7vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:13px 0}
+.why-copy>p{font-size:14px;line-height:1.85;color:#766b74}
+.why-list{list-style:none;padding:0;margin:22px 0}.why-list li{display:flex;gap:10px;align-items:center;margin:12px 0;color:#544650;font-size:13px}
+.why-list li span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#fbdde5;color:#b71034;font-weight:900}
+.text-link{color:#bd1238;font-weight:800;text-decoration:none;font-size:13px}.text-link span{margin-left:7px}
+.home-steps{background:#fff}
+.home-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.home-step-card{position:relative;padding:27px 24px;border:1px solid #f1e2e7;border-radius:17px;background:#fff;box-shadow:0 8px 25px #4a14200a}
+.step-number{position:absolute;right:20px;top:17px;color:#f1dce2;font-size:27px;font-weight:900}
+.step-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:14px;background:#fff0f3;font-size:23px}
+.home-step-card h3{margin:19px 0 8px;font-size:18px;color:#342630}
+.home-step-card p{margin:0;color:#817580;font-size:13px;line-height:1.75}
+.steps-link-wrap{text-align:center;margin-top:28px}
+.home-cta{margin:15px 8% 55px;padding:34px 38px;border-radius:22px;background:linear-gradient(115deg,#a80f32,#d7193f 65%,#ed5270);display:grid;grid-template-columns:auto 1fr auto;gap:23px;align-items:center;color:#fff;box-shadow:0 18px 35px #b80e3425}
+.cta-symbol{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#ffffff20;color:#fff;font-size:30px}
+.home-cta .section-kicker{color:#ffd6df}.home-cta h2{font-size:25px;margin:7px 0;letter-spacing:-.7px}.home-cta h2 span{color:#ffd9e1}.home-cta p{margin:0;color:#ffe4e9;font-size:12px;line-height:1.6}
+.cta-actions{display:flex;flex-direction:column;gap:9px;min-width:155px}
+.cta-light-btn{background:#fff;color:#b20e33;padding:12px 15px}.cta-outline-btn{border:1px solid #ffffff80;color:#fff;padding:11px 15px}
+.home-safety{margin:0 8% 55px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start;border:1px solid #f0d7ad;border-radius:13px;background:#fff9ef;color:#654617}
+.safety-icon{font-size:20px;color:#b7791f}.home-safety strong{font-size:12px}.home-safety p{font-size:12px;line-height:1.7;margin:5px 0 0}
+.home-page footer{padding:38px 15px;background:#28151e}
+.footer-brand{color:#ff718b;font-size:21px;font-weight:900;text-decoration:none}
+.home-page footer>p{margin:9px 0;color:#d8c5cc;font-size:12px}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px 0}
+.footer-links a{color:#f3dce3;text-decoration:none;font-size:11px}
+.home-page footer .footer-meta{color:#ff9bae;margin-top:20px}
+.home-page footer .footer-disclaimer{color:#ad9ca4;font-size:10px}
+@media(max-width:900px){.home-page header{align-items:center}.home-page nav{gap:14px}.home-hero{padding:60px 6%;min-height:490px}.home-impact{padding:30px 6%;grid-template-columns:repeat(3,1fr)}.impact-intro{grid-column:1/-1;text-align:center}.blood-types-section,.home-steps{padding:60px 6%}.blood-type-grid{grid-template-columns:repeat(4,1fr)}.home-why{padding:60px 7%;gap:5%}.home-cta{margin-left:6%;margin-right:6%}}
+@media(max-width:700px){.home-page header{padding:13px 4%;gap:10px}.home-page nav{gap:7px 13px}.home-page nav a{font-size:11px}.home-hero{grid-template-columns:1fr;padding:48px 6% 35px;text-align:center;gap:8px}.home-hero h1{font-size:46px;letter-spacing:-1.8px}.hero-lead{font-size:14px;margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-trust{font-size:10px}.hero-art{min-height:315px}.drop-halo{width:230px;height:230px}.drop-shape{width:125px;height:150px}.drop-shape span{font-size:39px;margin-top:32px}.orbit-one{width:285px;height:135px}.orbit-two{width:260px;height:185px}.art-caption{bottom:0}.note-left{left:0;top:22%}.note-right{right:0;bottom:22%}.home-impact{grid-template-columns:repeat(3,1fr);gap:7px;padding:25px 5%}.impact-intro{grid-column:1/-1;margin-bottom:7px}.impact-intro h2{font-size:22px}.impact-stat{padding:8px 5px}.impact-stat strong{font-size:24px}.impact-stat span{font-size:9px;line-height:1.4}.blood-types-section,.home-steps{padding:52px 5%}.home-section-heading h2{font-size:28px}.blood-type-grid{grid-template-columns:repeat(4,1fr);gap:8px}.blood-type-card{padding:14px 4px}.blood-type-card span{font-size:22px}.home-why{grid-template-columns:1fr;padding:48px 7%;gap:25px}.why-visual{min-height:230px;max-width:300px;width:100%;margin:auto}.why-heart{font-size:90px}.why-copy h2{font-size:34px}.home-step-grid{grid-template-columns:1fr;gap:12px}.home-step-card{padding:22px}.home-cta{margin:5px 5% 35px;padding:25px 21px;grid-template-columns:auto 1fr;gap:14px}.cta-symbol{width:47px;height:47px;font-size:24px}.home-cta h2{font-size:21px}.cta-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.cta-light-btn,.cta-outline-btn{flex:1;font-size:11px}.home-safety{margin:0 5% 35px;padding:15px}.footer-links{gap:13px}}
