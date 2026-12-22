@@ -110,19 +110,22 @@ function clearSearch(){
  document.getElementById("results").innerHTML = "<p class='notice'>Select a blood group or enter a city, then tap Search Donors.</p>";
 }
 
-// DONOR EMAIL MAGIC-LINK AUTHENTICATION
-// Donor verification is kept separate from administrator sign-in.
+// DONOR EMAIL OTP AUTHENTICATION (FREE SUPABASE EMAIL OTP)
 let donorOtpVerified = false;
 let verifiedDonorEmail = "";
+let donorOtpSentEmail = "";
 
 function clearDonorSignIn(messageText) {
   donorOtpVerified = false;
   verifiedDonorEmail = "";
+  donorOtpSentEmail = "";
   const emailInput = document.getElementById("donorEmail");
   const message = document.getElementById("donorAuthMessage");
-  if (emailInput) {
-    emailInput.readOnly = false;
-  }
+  const otpInput = document.getElementById("donorOtpCode");
+  const verifyButton = document.getElementById("verifyDonorOtpButton");
+  if (emailInput) emailInput.readOnly = false;
+  if (otpInput) { otpInput.value = ""; otpInput.hidden = true; }
+  if (verifyButton) verifyButton.hidden = true;
   if (message && messageText) message.textContent = messageText;
 }
 
@@ -130,13 +133,16 @@ function setDonorSignedIn(user) {
   if (!user || !user.email || !document.getElementById("donorEmail")) return;
   donorOtpVerified = true;
   verifiedDonorEmail = user.email.toLowerCase();
+  donorOtpSentEmail = verifiedDonorEmail;
   const emailInput = document.getElementById("donorEmail");
   const message = document.getElementById("donorAuthMessage");
+  const otpInput = document.getElementById("donorOtpCode");
+  const verifyButton = document.getElementById("verifyDonorOtpButton");
   emailInput.value = verifiedDonorEmail;
   emailInput.readOnly = true;
-  if (message) {
-    message.textContent = "Email verified. You are signed in. You can now submit donor registration.";
-  }
+  if (otpInput) otpInput.hidden = true;
+  if (verifyButton) verifyButton.hidden = true;
+  if (message) message.textContent = "Email verified. You can now submit donor registration.";
 }
 
 async function syncDonorSession(user) {
@@ -144,9 +150,6 @@ async function syncDonorSession(user) {
     clearDonorSignIn();
     return;
   }
-
-  // A valid Supabase session confirms the email link. Keep the admin-role
-  // check at submission time so an RPC delay/error cannot block the callback.
   setDonorSignedIn(user);
 }
 
@@ -154,6 +157,8 @@ async function sendDonorSignInLink() {
   const email = document.getElementById("donorEmail").value.trim().toLowerCase();
   const message = document.getElementById("donorAuthMessage");
   const button = document.getElementById("sendDonorOtpButton");
+  const otpInput = document.getElementById("donorOtpCode");
+  const verifyButton = document.getElementById("verifyDonorOtpButton");
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message.textContent = "Enter a valid email address first.";
@@ -161,27 +166,55 @@ async function sendDonorSignInLink() {
   }
 
   button.disabled = true;
-  message.textContent = "Sending secure sign-in link...";
-
+  message.textContent = "Sending 6-digit verification code...";
   try {
-    // Clear any previous administrator or donor session before starting a new donor sign-in.
     const { error: signOutError } = await db.auth.signOut();
     if (signOutError) throw signOutError;
 
     const { error } = await db.auth.signInWithOtp({
       email,
-      options: {
-        shouldCreateUser: true,
-        emailRedirectTo: window.location.origin + window.location.pathname + "#register"
-      }
+      options: { shouldCreateUser: true }
     });
     if (error) throw error;
 
-    clearDonorSignIn("You are signed out. Sign in with your donor email to continue.");
-    message.textContent = "Secure sign-in link sent. Open it from this device/browser. You will return to LIFE DROP automatically.";
+    clearDonorSignIn();
+    donorOtpSentEmail = email;
+    if (otpInput) { otpInput.hidden = false; otpInput.value = ""; }
+    if (verifyButton) verifyButton.hidden = false;
+    message.textContent = "A 6-digit code was sent. Enter it below to verify your email.";
   } catch (error) {
-    console.error("Donor sign-in link error:", error);
-    message.textContent = error.message || "Could not send sign-in link. Please try again.";
+    console.error("Donor OTP send error:", error);
+    message.textContent = error.message || "Could not send the verification code. Please try again later.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function verifyDonorOtp() {
+  const email = document.getElementById("donorEmail").value.trim().toLowerCase();
+  const token = document.getElementById("donorOtpCode").value.trim();
+  const message = document.getElementById("donorAuthMessage");
+  const button = document.getElementById("verifyDonorOtpButton");
+
+  if (!donorOtpSentEmail || email !== donorOtpSentEmail) {
+    message.textContent = "Send a new code to this email address first.";
+    return;
+  }
+  if (!/^[0-9]{6}$/.test(token)) {
+    message.textContent = "Enter the 6-digit code from your email.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Verifying code...";
+  try {
+    const { data, error } = await db.auth.verifyOtp({ email, token, type: "email" });
+    if (error) throw error;
+    if (!data || !data.user) throw new Error("Email verification did not complete. Please request a new code.");
+    setDonorSignedIn(data.user);
+  } catch (error) {
+    console.error("Donor OTP verification error:", error);
+    message.textContent = error.message || "The code could not be verified. Please check it and try again.";
   } finally {
     button.disabled = false;
   }
@@ -219,7 +252,7 @@ db.auth.onAuthStateChange((event, session) => {
   }
 });
 
-// REGISTER DONOR - REQUIRES VERIFIED EMAIL MAGIC LINK
+// REGISTER DONOR - REQUIRES VERIFIED EMAIL OTP
 async function registerDonor(event) {
   event.preventDefault();
 
@@ -233,7 +266,7 @@ async function registerDonor(event) {
   }
 
   if (!donorOtpVerified || email !== verifiedDonorEmail) {
-    message.textContent = "Please verify your email using the secure sign-in link before registering.";
+    message.textContent = "Please verify your email using the 6-digit code before registering.";
     return;
   }
 
